@@ -19,9 +19,7 @@ currentYearElements.forEach(
 );
 
 
-function updateTransparentHeader(
-  header
-) {
+function updateTransparentHeader(header) {
   if (!header) {
     return;
   }
@@ -37,58 +35,71 @@ function updateTransparentHeader(
    Homepage
 ========================================================= */
 
-/* =========================================================
-   Homepage
-========================================================= */
-
-/* =========================================================
-   Homepage
-========================================================= */
-
 const siteHeader =
-  document.getElementById("site-header");
+  document.getElementById(
+    "site-header"
+  );
 
 const projectTrack =
-  document.getElementById("project-track");
+  document.getElementById(
+    "project-track"
+  );
 
 const soundToggle =
-  document.getElementById("sound-toggle");
+  document.getElementById(
+    "sound-toggle"
+  );
 
 const currentProject =
-  document.getElementById("current-project");
+  document.getElementById(
+    "current-project"
+  );
 
 const totalProjects =
-  document.getElementById("total-projects");
+  document.getElementById(
+    "total-projects"
+  );
 
 
 const projectCards = projectTrack
   ? Array.from(
-      projectTrack.querySelectorAll(".project-card")
+      projectTrack.querySelectorAll(
+        ".project-card"
+      )
     )
   : [];
 
 
 const homepageVideos = projectTrack
   ? Array.from(
-      projectTrack.querySelectorAll(".project-card video")
+      projectTrack.querySelectorAll(
+        ".project-card video"
+      )
     )
   : [];
 
 
 let activeProjectIndex = 0;
 let homepageSoundEnabled = false;
+let homepageVideosInitialized = false;
+
+let galleryAnimationFrame = null;
+let galleryScrollTimer = null;
 
 
-/*
-  Safely play a video.
-*/
+/* =========================================================
+   Homepage video helpers
+========================================================= */
 
 function playHomepageVideo(video) {
   if (!video) {
     return;
   }
 
-  const playRequest = video.play();
+
+  const playRequest =
+    video.play();
+
 
   if (
     playRequest &&
@@ -104,10 +115,32 @@ function playHomepageVideo(video) {
 }
 
 
-/*
-  Find the project closest to the horizontal
-  center of the gallery.
-*/
+function setNormalPlaybackSpeed(video) {
+  if (!video) {
+    return;
+  }
+
+
+  video.defaultPlaybackRate = 1;
+  video.playbackRate = 1;
+}
+
+
+function muteAllHomepageVideos() {
+  homepageVideos.forEach(
+    (video) => {
+      video.muted = true;
+      video.volume = 0;
+
+      setNormalPlaybackSpeed(video);
+    }
+  );
+}
+
+
+/* =========================================================
+   Find the centered project
+========================================================= */
 
 function findActiveProjectIndex() {
   if (
@@ -117,29 +150,36 @@ function findActiveProjectIndex() {
     return 0;
   }
 
+
   const trackRectangle =
     projectTrack.getBoundingClientRect();
+
 
   const trackCenter =
     trackRectangle.left +
     trackRectangle.width / 2;
 
+
   let closestIndex = 0;
   let closestDistance = Infinity;
+
 
   projectCards.forEach(
     (card, index) => {
       const cardRectangle =
         card.getBoundingClientRect();
 
+
       const cardCenter =
         cardRectangle.left +
         cardRectangle.width / 2;
+
 
       const distance =
         Math.abs(
           cardCenter - trackCenter
         );
+
 
       if (distance < closestDistance) {
         closestDistance = distance;
@@ -148,136 +188,231 @@ function findActiveProjectIndex() {
     }
   );
 
+
   return closestIndex;
 }
 
 
-/*
-  Mute everything first, then unmute only
-  the currently selected video.
-*/
+/* =========================================================
+   Homepage counter
+========================================================= */
 
-function updateHomepageVideoSound() {
+function updateHomepageCounter(index) {
+  if (!currentProject) {
+    return;
+  }
+
+
+  currentProject.textContent =
+    String(index + 1)
+      .padStart(2, "0");
+}
+
+
+/* =========================================================
+   Sound button
+========================================================= */
+
+function updateHomepageSoundButton() {
+  if (!soundToggle) {
+    return;
+  }
+
+
+  soundToggle.setAttribute(
+    "aria-pressed",
+    String(homepageSoundEnabled)
+  );
+
+
+  soundToggle.setAttribute(
+    "aria-label",
+    homepageSoundEnabled
+      ? "Turn sound off"
+      : "Turn sound on"
+  );
+
+
+  soundToggle.textContent =
+    homepageSoundEnabled
+      ? "Sound on"
+      : "Sound off";
+}
+
+
+/* =========================================================
+   Activate one homepage project
+========================================================= */
+
+function activateHomepageProject(
+  nextIndex,
+  restartVideo = false
+) {
+  if (
+    homepageVideos.length === 0
+  ) {
+    updateHomepageSoundButton();
+    return;
+  }
+
+
+  const projectChanged =
+    nextIndex !== activeProjectIndex;
+
+
+  activeProjectIndex =
+    nextIndex;
+
+
+  updateHomepageCounter(
+    activeProjectIndex
+  );
+
+
   /*
-    This first step prevents sound overlap.
+    Always mute every video first.
+
+    This prevents two videos from briefly
+    playing sound together while scrolling.
   */
 
-  homepageVideos.forEach(
-    (video) => {
-      video.muted = true;
-    }
-  );
+  muteAllHomepageVideos();
 
 
   const activeVideo =
     homepageVideos[activeProjectIndex];
 
 
-  if (
-    homepageSoundEnabled &&
+  if (!activeVideo) {
+    updateHomepageSoundButton();
+    return;
+  }
+
+
+  setNormalPlaybackSpeed(
     activeVideo
+  );
+
+
+  /*
+    Restart the newly selected project.
+
+    This makes the sound begin cleanly instead
+    of returning halfway through the audio.
+  */
+
+  if (
+    restartVideo &&
+    projectChanged
   ) {
+    try {
+      activeVideo.currentTime = 0;
+    } catch {
+      /*
+        The video may not be ready yet.
+      */
+    }
+  }
+
+
+  playHomepageVideo(
+    activeVideo
+  );
+
+
+  if (homepageSoundEnabled) {
     activeVideo.muted = false;
     activeVideo.volume = 1;
   }
 
 
+  updateHomepageSoundButton();
+}
+
+
+/* =========================================================
+   Initialize homepage videos
+========================================================= */
+
+function initializeHomepageVideos() {
+  if (
+    !projectTrack ||
+    homepageVideosInitialized
+  ) {
+    return;
+  }
+
+
+  homepageVideosInitialized = true;
+
+
   homepageVideos.forEach(
     (video) => {
-      playHomepageVideo(video);
+      video.defaultMuted = true;
+      video.muted = true;
+      video.volume = 0;
+
+      video.loop = true;
+      video.autoplay = true;
+      video.playsInline = true;
+
+      setNormalPlaybackSpeed(video);
+
+
+      video.setAttribute(
+        "muted",
+        ""
+      );
+
+      video.setAttribute(
+        "autoplay",
+        ""
+      );
+
+      video.setAttribute(
+        "playsinline",
+        ""
+      );
+
+
+      playHomepageVideo(
+        video
+      );
     }
   );
 
 
-  if (soundToggle) {
-    soundToggle.setAttribute(
-      "aria-pressed",
-      String(homepageSoundEnabled)
-    );
+  homepageSoundEnabled = false;
 
-    soundToggle.setAttribute(
-      "aria-label",
-      homepageSoundEnabled
-        ? "Turn sound off"
-        : "Turn sound on"
-    );
-
-    soundToggle.textContent =
-      homepageSoundEnabled
-        ? "Sound on"
-        : "Sound off";
-  }
-}
-
-
-/*
-  Update the counter and current video's sound.
-*/
-
-function updateActiveHomepageProject() {
-  if (
-    !projectTrack ||
-    projectCards.length === 0
-  ) {
-    return;
-  }
 
   activeProjectIndex =
     findActiveProjectIndex();
 
 
-  if (currentProject) {
-    currentProject.textContent =
-      String(activeProjectIndex + 1)
-        .padStart(2, "0");
-  }
-
-
-  /*
-    This mutes the previous video and gives
-    sound only to the newly selected video.
-  */
-
-  updateHomepageVideoSound();
-}
-
-
-/*
-  Start homepage videos muted.
-*/
-
-function startHomepageVideos() {
-  homepageVideos.forEach(
-    (video) => {
-      video.defaultMuted = true;
-      video.muted = true;
-      video.loop = true;
-      video.autoplay = true;
-      video.playsInline = true;
-
-      video.setAttribute("muted", "");
-      video.setAttribute("autoplay", "");
-      video.setAttribute("playsinline", "");
-
-      playHomepageVideo(video);
-    }
+  updateHomepageCounter(
+    activeProjectIndex
   );
 
-  homepageSoundEnabled = false;
 
-  updateActiveHomepageProject();
+  muteAllHomepageVideos();
+
+
+  updateHomepageSoundButton();
 }
 
 
-/*
-  Transparent homepage navigation.
-*/
+/* =========================================================
+   Homepage transparent navigation
+========================================================= */
 
 if (siteHeader) {
   const updateHomepageHeader =
     () => {
-      updateTransparentHeader(siteHeader);
+      updateTransparentHeader(
+        siteHeader
+      );
     };
+
 
   window.addEventListener(
     "scroll",
@@ -287,13 +422,14 @@ if (siteHeader) {
     }
   );
 
+
   updateHomepageHeader();
 }
 
 
-/*
-  Total project count.
-*/
+/* =========================================================
+   Total homepage project count
+========================================================= */
 
 if (totalProjects) {
   totalProjects.textContent =
@@ -302,17 +438,26 @@ if (totalProjects) {
 }
 
 
-/*
-  Update the active video when the gallery
-  is moved horizontally.
-*/
+/* =========================================================
+   Horizontal project scrolling
+========================================================= */
 
 if (projectTrack) {
-  let galleryAnimationFrame = null;
-
   projectTrack.addEventListener(
     "scroll",
     () => {
+      /*
+        Turn off all sound while the gallery
+        is actively moving.
+      */
+
+      muteAllHomepageVideos();
+
+
+      /*
+        Update the project number during scroll.
+      */
+
       if (
         galleryAnimationFrame !== null
       ) {
@@ -321,13 +466,47 @@ if (projectTrack) {
         );
       }
 
+
       galleryAnimationFrame =
         requestAnimationFrame(
           () => {
-            updateActiveHomepageProject();
+            const visibleIndex =
+              findActiveProjectIndex();
+
+
+            updateHomepageCounter(
+              visibleIndex
+            );
+
 
             galleryAnimationFrame = null;
           }
+        );
+
+
+      /*
+        Wait until scrolling stops before
+        activating the new video's sound.
+      */
+
+      clearTimeout(
+        galleryScrollTimer
+      );
+
+
+      galleryScrollTimer =
+        setTimeout(
+          () => {
+            const nextIndex =
+              findActiveProjectIndex();
+
+
+            activateHomepageProject(
+              nextIndex,
+              true
+            );
+          },
+          180
         );
     },
     {
@@ -337,106 +516,139 @@ if (projectTrack) {
 }
 
 
-/*
-  Sound on/off text button.
-*/
+/* =========================================================
+   Sound On / Sound Off button
+========================================================= */
 
 if (soundToggle) {
   soundToggle.addEventListener(
     "click",
     () => {
-      /*
-        Mute everything immediately before
-        changing the sound mode.
-      */
-
-      homepageVideos.forEach(
-        (video) => {
-          video.muted = true;
-        }
+      clearTimeout(
+        galleryScrollTimer
       );
 
-      activeProjectIndex =
+
+      const centeredIndex =
         findActiveProjectIndex();
+
+
+      const projectChanged =
+        centeredIndex !==
+        activeProjectIndex;
+
 
       homepageSoundEnabled =
         !homepageSoundEnabled;
 
-      updateHomepageVideoSound();
+
+      activateHomepageProject(
+        centeredIndex,
+        projectChanged
+      );
     }
   );
 }
 
 
-/*
-  Retry playback after videos load.
-*/
+/* =========================================================
+   Returning to the page
+========================================================= */
 
-homepageVideos.forEach(
-  (video) => {
-    video.addEventListener(
-      "canplay",
-      () => {
-        playHomepageVideo(video);
+window.addEventListener(
+  "pageshow",
+  () => {
+    homepageVideos.forEach(
+      (video) => {
+        setNormalPlaybackSpeed(
+          video
+        );
+
+
+        playHomepageVideo(
+          video
+        );
       }
+    );
+
+
+    const centeredIndex =
+      findActiveProjectIndex();
+
+
+    activateHomepageProject(
+      centeredIndex,
+      false
     );
   }
 );
 
 
-/*
-  Normal page load.
-*/
-
-window.addEventListener(
-  "load",
-  startHomepageVideos
-);
-
-
-/*
-  Returning using the browser back button.
-*/
-
-window.addEventListener(
-  "pageshow",
-  startHomepageVideos
-);
-
-
-/*
-  Resume playback after returning to the tab.
-*/
+/* =========================================================
+   Returning to the browser tab
+========================================================= */
 
 document.addEventListener(
   "visibilitychange",
   () => {
     if (
-      document.visibilityState === "visible"
+      document.visibilityState !==
+      "visible"
     ) {
-      homepageVideos.forEach(
-        (video) => {
-          playHomepageVideo(video);
-        }
-      );
-
-      updateActiveHomepageProject();
+      return;
     }
+
+
+    homepageVideos.forEach(
+      (video) => {
+        setNormalPlaybackSpeed(
+          video
+        );
+
+
+        playHomepageVideo(
+          video
+        );
+      }
+    );
+
+
+    const centeredIndex =
+      findActiveProjectIndex();
+
+
+    activateHomepageProject(
+      centeredIndex,
+      false
+    );
   }
 );
 
 
-/*
-  Recalculate the active project after resizing.
-*/
+/* =========================================================
+   Resize
+========================================================= */
 
 window.addEventListener(
   "resize",
-  updateActiveHomepageProject
+  () => {
+    const centeredIndex =
+      findActiveProjectIndex();
+
+
+    activateHomepageProject(
+      centeredIndex,
+      false
+    );
+  }
 );
 
 
-startHomepageVideos();
+/* =========================================================
+   Initial homepage setup
+========================================================= */
+
+initializeHomepageVideos();
 
 
 /* =========================================================
@@ -982,7 +1194,6 @@ const nextTitle =
 ========================================================= */
 
 function renderDetails(details) {
-
   if (!projectDetails) {
     return;
   }
@@ -997,34 +1208,26 @@ function renderDetails(details) {
             description
           ]
         ) => {
-
           return `
             <div>
               <dt>${term}</dt>
               <dd>${description}</dd>
             </div>
           `;
-
         }
       )
       .join("");
-
 }
 
 
-function renderTextSection(
-  section
-) {
-
+function renderTextSection(section) {
   const paragraphs =
     section.paragraphs
       .map(
         (paragraph) => {
-
           return `
             <p>${paragraph}</p>
           `;
-
         }
       )
       .join("");
@@ -1051,23 +1254,19 @@ function renderTextSection(
 
     </section>
   `;
-
 }
 
 
 function renderFeatureImageSection(
   section
 ) {
-
   const paragraphs =
     section.paragraphs
       .map(
         (paragraph) => {
-
           return `
             <p>${paragraph}</p>
           `;
-
         }
       )
       .join("");
@@ -1099,19 +1298,16 @@ function renderFeatureImageSection(
 
     </section>
   `;
-
 }
 
 
 function renderGallerySection(
   section
 ) {
-
   const images =
     section.images
       .map(
         (image) => {
-
           const wideClass =
             image.wide
               ? " gallery-item-wide"
@@ -1128,7 +1324,6 @@ function renderGallerySection(
 
             </figure>
           `;
-
         }
       )
       .join("");
@@ -1147,14 +1342,12 @@ function renderGallerySection(
 
     </section>
   `;
-
 }
 
 
 function renderComingSoonSection(
   section
 ) {
-
   return `
     <section class="coming-soon-section">
 
@@ -1176,14 +1369,12 @@ function renderComingSoonSection(
 
     </section>
   `;
-
 }
 
 
 function renderProjectSections(
   sections
 ) {
-
   if (!projectContent) {
     return;
   }
@@ -1193,11 +1384,9 @@ function renderProjectSections(
     sections
       .map(
         (section) => {
-
           switch (
             section.type
           ) {
-
             case "text":
               return renderTextSection(
                 section
@@ -1224,13 +1413,10 @@ function renderProjectSections(
 
             default:
               return "";
-
           }
-
         }
       )
       .join("");
-
 }
 
 
@@ -1239,7 +1425,6 @@ function renderProjectSections(
 ========================================================= */
 
 function loadProjectPage() {
-
   if (!projectTitle) {
     return;
   }
@@ -1348,16 +1533,14 @@ function loadProjectPage() {
 
   nextTitle.textContent =
     next.title;
-
 }
 
 
-/*
-  Project-page transparent navigation.
-*/
+/* =========================================================
+   Project-page transparent navigation
+========================================================= */
 
 if (projectTopbar) {
-
   const updateProjectHeader =
     () => {
       updateTransparentHeader(
@@ -1376,7 +1559,6 @@ if (projectTopbar) {
 
 
   updateProjectHeader();
-
 }
 
 
