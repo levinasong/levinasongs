@@ -37,126 +37,247 @@ function updateTransparentHeader(
    Homepage
 ========================================================= */
 
-const siteHeader =
-  document.getElementById(
-    "site-header"
-  );
+/* =========================================================
+   Homepage
+========================================================= */
 
+/* =========================================================
+   Homepage
+========================================================= */
+
+const siteHeader =
+  document.getElementById("site-header");
 
 const projectTrack =
-  document.getElementById(
-    "project-track"
-  );
-
+  document.getElementById("project-track");
 
 const soundToggle =
-  document.getElementById(
-    "sound-toggle"
-  );
-
+  document.getElementById("sound-toggle");
 
 const currentProject =
-  document.getElementById(
-    "current-project"
-  );
-
+  document.getElementById("current-project");
 
 const totalProjects =
-  document.getElementById(
-    "total-projects"
-  );
+  document.getElementById("total-projects");
 
 
 const projectCards = projectTrack
   ? Array.from(
-      projectTrack.querySelectorAll(
-        ".project-card"
-      )
+      projectTrack.querySelectorAll(".project-card")
     )
   : [];
 
 
 const homepageVideos = projectTrack
   ? Array.from(
-      projectTrack.querySelectorAll(
-        "video"
-      )
+      projectTrack.querySelectorAll(".project-card video")
     )
   : [];
 
 
+let activeProjectIndex = 0;
+let homepageSoundEnabled = false;
+
+
 /*
-  Update the project number while
-  scrolling through the homepage gallery.
+  Safely play a video.
 */
 
-function updateHomepageProjectCounter() {
-  if (
-    !projectTrack ||
-    !currentProject ||
-    projectCards.length === 0
-  ) {
+function playHomepageVideo(video) {
+  if (!video) {
     return;
   }
 
+  const playRequest = video.play();
+
+  if (
+    playRequest &&
+    typeof playRequest.catch === "function"
+  ) {
+    playRequest.catch(() => {
+      /*
+        Muted autoplay may temporarily be blocked
+        while the page is loading.
+      */
+    });
+  }
+}
+
+
+/*
+  Find the project closest to the horizontal
+  center of the gallery.
+*/
+
+function findActiveProjectIndex() {
+  if (
+    !projectTrack ||
+    projectCards.length === 0
+  ) {
+    return 0;
+  }
+
+  const trackRectangle =
+    projectTrack.getBoundingClientRect();
 
   const trackCenter =
-    projectTrack.scrollLeft +
-    projectTrack.clientWidth / 2;
-
+    trackRectangle.left +
+    trackRectangle.width / 2;
 
   let closestIndex = 0;
   let closestDistance = Infinity;
 
-
   projectCards.forEach(
     (card, index) => {
+      const cardRectangle =
+        card.getBoundingClientRect();
 
       const cardCenter =
-        card.offsetLeft +
-        card.offsetWidth / 2;
-
+        cardRectangle.left +
+        cardRectangle.width / 2;
 
       const distance =
         Math.abs(
           cardCenter - trackCenter
         );
 
-
-      if (
-        distance < closestDistance
-      ) {
-        closestDistance =
-          distance;
-
-        closestIndex =
-          index;
+      if (distance < closestDistance) {
+        closestDistance = distance;
+        closestIndex = index;
       }
-
     }
   );
 
-
-  currentProject.textContent =
-    String(
-      closestIndex + 1
-    ).padStart(2, "0");
+  return closestIndex;
 }
 
 
 /*
-  Homepage transparent navigation.
+  Mute everything first, then unmute only
+  the currently selected video.
+*/
+
+function updateHomepageVideoSound() {
+  /*
+    This first step prevents sound overlap.
+  */
+
+  homepageVideos.forEach(
+    (video) => {
+      video.muted = true;
+    }
+  );
+
+
+  const activeVideo =
+    homepageVideos[activeProjectIndex];
+
+
+  if (
+    homepageSoundEnabled &&
+    activeVideo
+  ) {
+    activeVideo.muted = false;
+    activeVideo.volume = 1;
+  }
+
+
+  homepageVideos.forEach(
+    (video) => {
+      playHomepageVideo(video);
+    }
+  );
+
+
+  if (soundToggle) {
+    soundToggle.setAttribute(
+      "aria-pressed",
+      String(homepageSoundEnabled)
+    );
+
+    soundToggle.setAttribute(
+      "aria-label",
+      homepageSoundEnabled
+        ? "Turn sound off"
+        : "Turn sound on"
+    );
+
+    soundToggle.textContent =
+      homepageSoundEnabled
+        ? "Sound on"
+        : "Sound off";
+  }
+}
+
+
+/*
+  Update the counter and current video's sound.
+*/
+
+function updateActiveHomepageProject() {
+  if (
+    !projectTrack ||
+    projectCards.length === 0
+  ) {
+    return;
+  }
+
+  activeProjectIndex =
+    findActiveProjectIndex();
+
+
+  if (currentProject) {
+    currentProject.textContent =
+      String(activeProjectIndex + 1)
+        .padStart(2, "0");
+  }
+
+
+  /*
+    This mutes the previous video and gives
+    sound only to the newly selected video.
+  */
+
+  updateHomepageVideoSound();
+}
+
+
+/*
+  Start homepage videos muted.
+*/
+
+function startHomepageVideos() {
+  homepageVideos.forEach(
+    (video) => {
+      video.defaultMuted = true;
+      video.muted = true;
+      video.loop = true;
+      video.autoplay = true;
+      video.playsInline = true;
+
+      video.setAttribute("muted", "");
+      video.setAttribute("autoplay", "");
+      video.setAttribute("playsinline", "");
+
+      playHomepageVideo(video);
+    }
+  );
+
+  homepageSoundEnabled = false;
+
+  updateActiveHomepageProject();
+}
+
+
+/*
+  Transparent homepage navigation.
 */
 
 if (siteHeader) {
-
   const updateHomepageHeader =
     () => {
-      updateTransparentHeader(
-        siteHeader
-      );
+      updateTransparentHeader(siteHeader);
     };
-
 
   window.addEventListener(
     "scroll",
@@ -166,90 +287,156 @@ if (siteHeader) {
     }
   );
 
-
   updateHomepageHeader();
-
 }
 
 
 /*
-  Set the total number of projects.
+  Total project count.
 */
 
 if (totalProjects) {
-
   totalProjects.textContent =
-    String(
-      projectCards.length
-    ).padStart(2, "0");
-
+    String(projectCards.length)
+      .padStart(2, "0");
 }
 
 
 /*
-  Horizontal scrolling.
+  Update the active video when the gallery
+  is moved horizontally.
 */
 
 if (projectTrack) {
+  let galleryAnimationFrame = null;
 
   projectTrack.addEventListener(
     "scroll",
-    updateHomepageProjectCounter,
+    () => {
+      if (
+        galleryAnimationFrame !== null
+      ) {
+        cancelAnimationFrame(
+          galleryAnimationFrame
+        );
+      }
+
+      galleryAnimationFrame =
+        requestAnimationFrame(
+          () => {
+            updateActiveHomepageProject();
+
+            galleryAnimationFrame = null;
+          }
+        );
+    },
     {
       passive: true
     }
   );
-
-  updateHomepageProjectCounter();
-
 }
 
 
 /*
-  Homepage sound button.
+  Sound on/off text button.
 */
 
 if (soundToggle) {
-
   soundToggle.addEventListener(
     "click",
     () => {
-
-      const soundIsCurrentlyOn =
-        soundToggle.getAttribute(
-          "aria-pressed"
-        ) === "true";
-
-
-      const turnSoundOn =
-        !soundIsCurrentlyOn;
-
+      /*
+        Mute everything immediately before
+        changing the sound mode.
+      */
 
       homepageVideos.forEach(
         (video) => {
-
-          video.muted =
-            !turnSoundOn;
-
+          video.muted = true;
         }
       );
 
+      activeProjectIndex =
+        findActiveProjectIndex();
 
-      soundToggle.setAttribute(
-        "aria-pressed",
-        String(turnSoundOn)
-      );
+      homepageSoundEnabled =
+        !homepageSoundEnabled;
 
-
-      soundToggle.textContent =
-        turnSoundOn
-          ? "Sound on"
-          : "Sound off";
-
+      updateHomepageVideoSound();
     }
   );
-
 }
+
+
+/*
+  Retry playback after videos load.
+*/
+
+homepageVideos.forEach(
+  (video) => {
+    video.addEventListener(
+      "canplay",
+      () => {
+        playHomepageVideo(video);
+      }
+    );
+  }
+);
+
+
+/*
+  Normal page load.
+*/
+
+window.addEventListener(
+  "load",
+  startHomepageVideos
+);
+
+
+/*
+  Returning using the browser back button.
+*/
+
+window.addEventListener(
+  "pageshow",
+  startHomepageVideos
+);
+
+
+/*
+  Resume playback after returning to the tab.
+*/
+
+document.addEventListener(
+  "visibilitychange",
+  () => {
+    if (
+      document.visibilityState === "visible"
+    ) {
+      homepageVideos.forEach(
+        (video) => {
+          playHomepageVideo(video);
+        }
+      );
+
+      updateActiveHomepageProject();
+    }
+  }
+);
+
+
+/*
+  Recalculate the active project after resizing.
+*/
+
+window.addEventListener(
+  "resize",
+  updateActiveHomepageProject
+);
+
+
+startHomepageVideos();
 
 
 /* =========================================================

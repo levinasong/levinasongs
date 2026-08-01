@@ -381,18 +381,15 @@ button {
 
 
 .sound-button {
-  padding:
-    8px
-    0;
+  padding: 8px 0;
 
   background: transparent;
+  color: var(--secondary-text);
 
   border: 0;
   border-bottom: 1px solid currentColor;
 
   cursor: pointer;
-
-  color: var(--secondary-text);
 
   font-size: 0.68rem;
   font-weight: 600;
@@ -408,7 +405,6 @@ button {
 .sound-button:hover {
   color: var(--text);
 }
-
 
 /* =========================================================
    7. Responsive horizontal project gallery
