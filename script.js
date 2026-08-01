@@ -1,286 +1,1196 @@
 "use strict";
 
 
-const projectTrack = document.getElementById("project-track");
-const projectCards = Array.from(
-  document.querySelectorAll(".project-card")
-);
+/* =========================================================
+   Shared helpers
+========================================================= */
 
-const projectVideos = Array.from(
-  document.querySelectorAll(".project-video")
-);
-
-const currentProjectText =
-  document.getElementById("current-project");
-
-const totalProjectsText =
-  document.getElementById("total-projects");
-
-const soundButton =
-  document.getElementById("sound-toggle");
-
-const currentYearText =
-  document.getElementById("current-year");
+const currentYearElements =
+  document.querySelectorAll(
+    "[data-current-year]"
+  );
 
 
-let activeProjectIndex = 0;
-let soundEnabled = false;
-let animationFrameId = null;
-
-
-/*
-  Display the correct total number of projects.
-*/
-
-totalProjectsText.textContent =
-  String(projectCards.length).padStart(2, "0");
-
-
-/*
-  Automatically display the current year.
-*/
-
-currentYearText.textContent =
-  new Date().getFullYear();
-
-
-/*
-  Safely attempt to play a video.
-
-  Browsers sometimes block automatic playback.
-  Muted videos are normally allowed, but this
-  prevents an error from appearing in the console.
-*/
-
-function safelyPlayVideo(video) {
-  const playAttempt = video.play();
-
-  if (playAttempt !== undefined) {
-    playAttempt.catch(() => {
-      // Playback was blocked by the browser.
-    });
+currentYearElements.forEach(
+  (element) => {
+    element.textContent =
+      new Date().getFullYear();
   }
+);
+
+
+function updateTransparentHeader(
+  header
+) {
+  if (!header) {
+    return;
+  }
+
+  header.classList.toggle(
+    "is-scrolled",
+    window.scrollY > 20
+  );
 }
 
 
+/* =========================================================
+   Homepage
+========================================================= */
+
+const siteHeader =
+  document.getElementById(
+    "site-header"
+  );
+
+
+const projectTrack =
+  document.getElementById(
+    "project-track"
+  );
+
+
+const soundToggle =
+  document.getElementById(
+    "sound-toggle"
+  );
+
+
+const currentProject =
+  document.getElementById(
+    "current-project"
+  );
+
+
+const totalProjects =
+  document.getElementById(
+    "total-projects"
+  );
+
+
+const projectCards = projectTrack
+  ? Array.from(
+      projectTrack.querySelectorAll(
+        ".project-card"
+      )
+    )
+  : [];
+
+
+const homepageVideos = projectTrack
+  ? Array.from(
+      projectTrack.querySelectorAll(
+        "video"
+      )
+    )
+  : [];
+
+
 /*
-  Find the card closest to the horizontal
-  center of the browser window.
+  Update the project number while
+  scrolling through the homepage gallery.
 */
 
-function findClosestProject() {
-  const screenCenter = window.innerWidth / 2;
+function updateHomepageProjectCounter() {
+  if (
+    !projectTrack ||
+    !currentProject ||
+    projectCards.length === 0
+  ) {
+    return;
+  }
+
+
+  const trackCenter =
+    projectTrack.scrollLeft +
+    projectTrack.clientWidth / 2;
+
 
   let closestIndex = 0;
   let closestDistance = Infinity;
 
-  projectCards.forEach((card, index) => {
-    const cardPosition = card.getBoundingClientRect();
 
-    const cardCenter =
-      cardPosition.left + cardPosition.width / 2;
+  projectCards.forEach(
+    (card, index) => {
 
-    const distanceFromCenter =
-      Math.abs(screenCenter - cardCenter);
+      const cardCenter =
+        card.offsetLeft +
+        card.offsetWidth / 2;
 
-    if (distanceFromCenter < closestDistance) {
-      closestDistance = distanceFromCenter;
-      closestIndex = index;
+
+      const distance =
+        Math.abs(
+          cardCenter - trackCenter
+        );
+
+
+      if (
+        distance < closestDistance
+      ) {
+        closestDistance =
+          distance;
+
+        closestIndex =
+          index;
+      }
+
     }
-  });
+  );
 
-  return closestIndex;
+
+  currentProject.textContent =
+    String(
+      closestIndex + 1
+    ).padStart(2, "0");
 }
 
 
 /*
-  Activate one project and pause all others.
+  Homepage transparent navigation.
 */
 
-function activateProject(index) {
-  activeProjectIndex = index;
+if (siteHeader) {
 
-  projectCards.forEach((card, cardIndex) => {
-    const video = projectVideos[cardIndex];
-    const isActive = cardIndex === index;
+  const updateHomepageHeader =
+    () => {
+      updateTransparentHeader(
+        siteHeader
+      );
+    };
 
-    card.classList.toggle("active", isActive);
 
-    if (isActive) {
-      video.muted = !soundEnabled;
-      safelyPlayVideo(video);
-    } else {
-      video.pause();
-      video.muted = true;
+  window.addEventListener(
+    "scroll",
+    updateHomepageHeader,
+    {
+      passive: true
     }
-  });
+  );
 
-  currentProjectText.textContent =
-    String(index + 1).padStart(2, "0");
+
+  updateHomepageHeader();
+
 }
 
 
 /*
-  Update the active project during scrolling.
+  Set the total number of projects.
 */
 
-function updateActiveProject() {
-  const closestProjectIndex = findClosestProject();
+if (totalProjects) {
 
-  activateProject(closestProjectIndex);
+  totalProjects.textContent =
+    String(
+      projectCards.length
+    ).padStart(2, "0");
 
-  animationFrameId = null;
 }
 
 
 /*
-  Limit the number of updates performed during
-  fast scrolling for smoother performance.
+  Horizontal scrolling.
 */
 
-function handleProjectScroll() {
-  if (animationFrameId !== null) {
+if (projectTrack) {
+
+  projectTrack.addEventListener(
+    "scroll",
+    updateHomepageProjectCounter,
+    {
+      passive: true
+    }
+  );
+
+  updateHomepageProjectCounter();
+
+}
+
+
+/*
+  Homepage sound button.
+*/
+
+if (soundToggle) {
+
+  soundToggle.addEventListener(
+    "click",
+    () => {
+
+      const soundIsCurrentlyOn =
+        soundToggle.getAttribute(
+          "aria-pressed"
+        ) === "true";
+
+
+      const turnSoundOn =
+        !soundIsCurrentlyOn;
+
+
+      homepageVideos.forEach(
+        (video) => {
+
+          video.muted =
+            !turnSoundOn;
+
+        }
+      );
+
+
+      soundToggle.setAttribute(
+        "aria-pressed",
+        String(turnSoundOn)
+      );
+
+
+      soundToggle.textContent =
+        turnSoundOn
+          ? "Sound on"
+          : "Sound off";
+
+    }
+  );
+
+}
+
+
+/* =========================================================
+   Project information
+========================================================= */
+
+const projects = [
+
+  {
+    id: "semanis-goela",
+
+    number: "01",
+
+    title: "Semanis Goela",
+
+    category:
+      "3D Motion Graphics",
+
+    video:
+      "assets/videos/semanis-goela.mp4",
+
+    summary:
+      "A whimsical motion project combining makeup products, candy-inspired visuals, and playful animation inside a fictional pastel world.",
+
+    details: [
+      [
+        "Project",
+        "Personal motion project"
+      ],
+      [
+        "Focus",
+        "3D art, animation, and visual storytelling"
+      ],
+      [
+        "Language",
+        "Indonesian title"
+      ]
+    ],
+
+    sections: [
+
+      {
+        type: "text",
+
+        label:
+          "01 — Concept",
+
+        title:
+          "Creating a whimsical world that still feels personal.",
+
+        paragraphs: [
+          "The original idea was to create something unique yet still representative of me. I chose to use my mother tongue for the title and build a whimsical world that reflects my creativity.",
+
+          "The concept takes familiar real-world objects—in this case, makeup products—and reimagines them within a cute fictional universe. Familiar elements are combined with imaginative details to highlight the fun and carefree side of beauty and creativity."
+        ]
+      },
+
+
+      {
+        type: "text",
+
+        label:
+          "02 — Visual Direction",
+
+        title:
+          "As sweet as sugar.",
+
+        paragraphs: [
+          "“Semanis Goela” means “as sweet as sugar” in Indonesian. I wanted to translate that meaning into a playful, candy-like world filled with cute forms and energetic movement.",
+
+          "The makeup products appear slightly realistic, while the environment is intentionally stylized. This contrast keeps the objects recognizable while allowing the overall world to feel imaginative and playful."
+        ]
+      },
+
+
+      {
+        type:
+          "featureImage",
+
+        label:
+          "03 — Storyboard",
+
+        image:
+          "assets/images/sg-storyboard.png",
+
+        alt:
+          "Storyboard for the Semanis Goela animation",
+
+        caption:
+          "Initial sequence and camera-planning storyboard",
+
+        paragraphs: [
+          "The animation begins with cotton-candy clouds drifting through a pastel sky. As the clouds separate, a vibrant candy land is gradually revealed.",
+
+          "Makeup products appear one at a time—bouncing, spinning, and floating through the environment. The camera then moves upward along a rainbow, leading to the final logo reveal."
+        ]
+      },
+
+
+      {
+        type: "gallery",
+
+        label:
+          "04 — Final Stills",
+
+        images: [
+
+          {
+            src:
+              "assets/images/sg-1.png",
+
+            alt:
+              "Wide still from Semanis Goela",
+
+            wide: true
+          },
+
+
+          {
+            src:
+              "assets/images/sg-2.png",
+
+            alt:
+              "Still from Semanis Goela"
+          },
+
+
+          {
+            src:
+              "assets/images/sg-3.png",
+
+            alt:
+              "Still from Semanis Goela"
+          },
+
+
+          {
+            src:
+              "assets/images/sg-4.png",
+
+            alt:
+              "Still from Semanis Goela"
+          },
+
+
+          {
+            src:
+              "assets/images/sg-5.png",
+
+            alt:
+              "Still from Semanis Goela"
+          }
+
+        ]
+      }
+
+    ]
+  },
+
+
+  {
+    id:
+      "cyber-city",
+
+    number:
+      "02",
+
+    title:
+      "8Bit Cyber City",
+
+    category:
+      "Pixel Motion Design",
+
+    video:
+      "assets/videos/camera-panning.mp4",
+
+    summary:
+      "A pixel-art motion project inspired by 8-bit games, built from illustrated assets and animated with layered depth.",
+
+    details: [
+      [
+        "Project",
+        "Personal motion project"
+      ],
+      [
+        "Tools",
+        "Adobe Illustrator and After Effects"
+      ],
+      [
+        "Focus",
+        "Pixel art, camera movement, and depth"
+      ]
+    ],
+
+    sections: [
+
+      {
+        type: "text",
+
+        label:
+          "01 — Process",
+
+        title:
+          "Translating an 8-bit world into layered motion.",
+
+        paragraphs: [
+          "Inspired by 8-bit games, I chose to explore pixel art for this project. I first created the pixel assets in Adobe Illustrator, then brought them into After Effects for animation.",
+
+          "To add depth, I set each layer as a 3D object. Some elements sit closer to the camera while others remain further in the background, creating a more dimensional and immersive composition."
+        ]
+      },
+
+
+      {
+        type:
+          "gallery",
+
+        label:
+          "02 — Still Images",
+
+        images: [
+
+          {
+            src:
+              "assets/images/8bit-1.jpg",
+
+            alt:
+              "Still from 8Bit Cyber City"
+          },
+
+
+          {
+            src:
+              "assets/images/8bit-2.jpg",
+
+            alt:
+              "Still from 8Bit Cyber City"
+          }
+
+        ]
+      }
+
+    ]
+  },
+
+
+  {
+    id:
+      "ppg-opening",
+
+    number:
+      "03",
+
+    title:
+      "The Powerpuff Girls",
+
+    category:
+      "Title Sequence",
+
+    video:
+      "assets/videos/ppg-opening.mp4",
+
+    summary:
+      "A motion-design project exploring energetic title-sequence pacing, graphic transitions, and a character-inspired visual language.",
+
+    details: [
+      [
+        "Project",
+        "Personal motion project"
+      ],
+      [
+        "Focus",
+        "Title design, pacing, and transitions"
+      ],
+      [
+        "Status",
+        "Process documentation in progress"
+      ]
+    ],
+
+    sections: [
+
+      {
+        type:
+          "comingSoon",
+
+        label:
+          "Process",
+
+        title:
+          "Behind-the-scenes material coming soon.",
+
+        paragraph:
+          "Add your concept explanation, storyboard, style frames, animation tests, software, and final still images here when they are ready."
+      }
+
+    ]
+  },
+
+
+  {
+    id:
+      "pinball-animation",
+
+    number:
+      "04",
+
+    title:
+      "Pinball Animation",
+
+    category:
+      "Motion Exercise",
+
+    video:
+      "assets/videos/pinball-animation.mp4",
+
+    summary:
+      "A playful animation study centered on rhythm, collision, timing, and the movement of objects through a pinball-inspired environment.",
+
+    details: [
+      [
+        "Project",
+        "Personal motion project"
+      ],
+      [
+        "Focus",
+        "Timing, rhythm, and object animation"
+      ],
+      [
+        "Status",
+        "Process documentation in progress"
+      ]
+    ],
+
+    sections: [
+
+      {
+        type:
+          "comingSoon",
+
+        label:
+          "Process",
+
+        title:
+          "Behind-the-scenes material coming soon.",
+
+        paragraph:
+          "Add your sketches, movement tests, timing experiments, design development, and final still images here when they are ready."
+      }
+
+    ]
+  },
+
+
+  {
+    id:
+      "abstract",
+
+    number:
+      "05",
+
+    title:
+      "Abstract",
+
+    category:
+      "Experimental Motion",
+
+    video:
+      "assets/videos/abstract.mp4",
+
+    summary:
+      "An experimental motion piece exploring abstract form, composition, repetition, and visual rhythm.",
+
+    details: [
+      [
+        "Project",
+        "Personal motion project"
+      ],
+      [
+        "Focus",
+        "Abstract form, composition, and rhythm"
+      ],
+      [
+        "Status",
+        "Process documentation in progress"
+      ]
+    ],
+
+    sections: [
+
+      {
+        type:
+          "comingSoon",
+
+        label:
+          "Process",
+
+        title:
+          "Behind-the-scenes material coming soon.",
+
+        paragraph:
+          "Add your visual experiments, shape studies, color explorations, motion tests, and final still images here when they are ready."
+      }
+
+    ]
+  },
+
+
+  {
+    id:
+      "take-a-chance-with-me",
+
+    number:
+      "06",
+
+    title:
+      "Take A Chance With Me",
+
+    category:
+      "Kinetic Typography",
+
+    video:
+      "assets/videos/take-a-chance-with-me.mp4",
+
+    summary:
+      "A kinetic-typography project translating music into movement through expressive type, timing, and visual emphasis.",
+
+    details: [
+      [
+        "Project",
+        "Personal motion project"
+      ],
+      [
+        "Focus",
+        "Kinetic typography, music, and timing"
+      ],
+      [
+        "Status",
+        "Process documentation in progress"
+      ]
+    ],
+
+    sections: [
+
+      {
+        type:
+          "comingSoon",
+
+        label:
+          "Process",
+
+        title:
+          "Behind-the-scenes material coming soon.",
+
+        paragraph:
+          "Add your typographic choices, lyric breakdown, timing tests, style frames, animation process, and final still images here when they are ready."
+      }
+
+    ]
+  }
+
+];
+
+
+/* =========================================================
+   Project-page elements
+========================================================= */
+
+const projectTopbar =
+  document.getElementById(
+    "project-topbar"
+  );
+
+
+const projectTitle =
+  document.getElementById(
+    "project-title"
+  );
+
+
+const projectNumber =
+  document.getElementById(
+    "project-number"
+  );
+
+
+const projectCategory =
+  document.getElementById(
+    "project-category"
+  );
+
+
+const projectSummary =
+  document.getElementById(
+    "project-summary"
+  );
+
+
+const projectDetails =
+  document.getElementById(
+    "project-details"
+  );
+
+
+const projectVideo =
+  document.getElementById(
+    "project-video"
+  );
+
+
+const projectContent =
+  document.getElementById(
+    "project-content"
+  );
+
+
+const previousProject =
+  document.getElementById(
+    "previous-project"
+  );
+
+
+const previousTitle =
+  document.getElementById(
+    "previous-title"
+  );
+
+
+const nextProject =
+  document.getElementById(
+    "next-project"
+  );
+
+
+const nextTitle =
+  document.getElementById(
+    "next-title"
+  );
+
+
+/* =========================================================
+   Project rendering functions
+========================================================= */
+
+function renderDetails(details) {
+
+  if (!projectDetails) {
     return;
   }
 
-  animationFrameId =
-    window.requestAnimationFrame(updateActiveProject);
+
+  projectDetails.innerHTML =
+    details
+      .map(
+        (
+          [
+            term,
+            description
+          ]
+        ) => {
+
+          return `
+            <div>
+              <dt>${term}</dt>
+              <dd>${description}</dd>
+            </div>
+          `;
+
+        }
+      )
+      .join("");
+
 }
 
 
-/*
-  Scroll to a specific project card.
-*/
+function renderTextSection(
+  section
+) {
 
-function scrollToProject(index) {
-  const safeIndex = Math.max(
-    0,
-    Math.min(index, projectCards.length - 1)
-  );
+  const paragraphs =
+    section.paragraphs
+      .map(
+        (paragraph) => {
 
-  projectCards[safeIndex].scrollIntoView({
-    behavior: "smooth",
-    block: "nearest",
-    inline: "center"
-  });
+          return `
+            <p>${paragraph}</p>
+          `;
+
+        }
+      )
+      .join("");
+
+
+  return `
+    <section class="case-study-section">
+
+      <div class="section-label">
+        <p>${section.label}</p>
+      </div>
+
+      <div class="case-study-copy">
+
+        <h2>
+          ${section.title}
+        </h2>
+
+        <div class="case-study-text-columns">
+          ${paragraphs}
+        </div>
+
+      </div>
+
+    </section>
+  `;
+
 }
 
 
-/*
-  Allow keyboard navigation with the
-  left and right arrow keys.
-*/
+function renderFeatureImageSection(
+  section
+) {
 
-function handleKeyboardNavigation(event) {
-  if (event.key === "ArrowRight") {
-    event.preventDefault();
-    scrollToProject(activeProjectIndex + 1);
-  }
+  const paragraphs =
+    section.paragraphs
+      .map(
+        (paragraph) => {
 
-  if (event.key === "ArrowLeft") {
-    event.preventDefault();
-    scrollToProject(activeProjectIndex - 1);
-  }
+          return `
+            <p>${paragraph}</p>
+          `;
 
-  if (event.key === "Home") {
-    event.preventDefault();
-    scrollToProject(0);
-  }
+        }
+      )
+      .join("");
 
-  if (event.key === "End") {
-    event.preventDefault();
-    scrollToProject(projectCards.length - 1);
-  }
+
+  return `
+    <section class="case-study-media-section">
+
+      <div class="section-label">
+        <p>${section.label}</p>
+      </div>
+
+      <figure class="case-study-wide-image">
+
+        <img
+          src="${section.image}"
+          alt="${section.alt}"
+        >
+
+        <figcaption>
+          ${section.caption}
+        </figcaption>
+
+      </figure>
+
+      <div class="case-study-copy-small">
+        ${paragraphs}
+      </div>
+
+    </section>
+  `;
+
 }
 
 
-/*
-  Toggle sound for the active video.
+function renderGallerySection(
+  section
+) {
 
-  The videos begin muted because browsers
-  generally require muted autoplay.
-*/
+  const images =
+    section.images
+      .map(
+        (image) => {
 
-function toggleSound() {
-  soundEnabled = !soundEnabled;
+          const wideClass =
+            image.wide
+              ? " gallery-item-wide"
+              : "";
 
-  soundButton.textContent =
-    soundEnabled ? "Sound on" : "Sound off";
 
-  soundButton.setAttribute(
-    "aria-pressed",
-    String(soundEnabled)
-  );
+          return `
+            <figure class="gallery-item${wideClass}">
 
-  projectVideos.forEach((video, index) => {
-    video.muted =
-      index === activeProjectIndex
-        ? !soundEnabled
-        : true;
-  });
+              <img
+                src="${image.src}"
+                alt="${image.alt}"
+              >
 
-  if (soundEnabled) {
-    safelyPlayVideo(projectVideos[activeProjectIndex]);
-  }
+            </figure>
+          `;
+
+        }
+      )
+      .join("");
+
+
+  return `
+    <section class="case-study-media-section">
+
+      <div class="section-label">
+        <p>${section.label}</p>
+      </div>
+
+      <div class="case-study-gallery">
+        ${images}
+      </div>
+
+    </section>
+  `;
+
 }
 
 
-/*
-  Pause videos when the browser tab is hidden.
-*/
+function renderComingSoonSection(
+  section
+) {
 
-function handlePageVisibility() {
-  if (document.hidden) {
-    projectVideos.forEach((video) => {
-      video.pause();
-    });
+  return `
+    <section class="coming-soon-section">
 
+      <div class="section-label">
+        <p>${section.label}</p>
+      </div>
+
+      <div class="coming-soon-copy">
+
+        <h2>
+          ${section.title}
+        </h2>
+
+        <p>
+          ${section.paragraph}
+        </p>
+
+      </div>
+
+    </section>
+  `;
+
+}
+
+
+function renderProjectSections(
+  sections
+) {
+
+  if (!projectContent) {
     return;
   }
 
-  activateProject(activeProjectIndex);
+
+  projectContent.innerHTML =
+    sections
+      .map(
+        (section) => {
+
+          switch (
+            section.type
+          ) {
+
+            case "text":
+              return renderTextSection(
+                section
+              );
+
+
+            case "featureImage":
+              return renderFeatureImageSection(
+                section
+              );
+
+
+            case "gallery":
+              return renderGallerySection(
+                section
+              );
+
+
+            case "comingSoon":
+              return renderComingSoonSection(
+                section
+              );
+
+
+            default:
+              return "";
+
+          }
+
+        }
+      )
+      .join("");
+
+}
+
+
+/* =========================================================
+   Load the selected project
+========================================================= */
+
+function loadProjectPage() {
+
+  if (!projectTitle) {
+    return;
+  }
+
+
+  const parameters =
+    new URLSearchParams(
+      window.location.search
+    );
+
+
+  const requestedId =
+    parameters.get("id");
+
+
+  const projectIndex =
+    projects.findIndex(
+      (project) => {
+        return (
+          project.id === requestedId
+        );
+      }
+    );
+
+
+  const safeIndex =
+    projectIndex >= 0
+      ? projectIndex
+      : 0;
+
+
+  const project =
+    projects[safeIndex];
+
+
+  const previousIndex =
+    (
+      safeIndex -
+      1 +
+      projects.length
+    ) %
+    projects.length;
+
+
+  const nextIndex =
+    (
+      safeIndex +
+      1
+    ) %
+    projects.length;
+
+
+  const previous =
+    projects[previousIndex];
+
+
+  const next =
+    projects[nextIndex];
+
+
+  document.title =
+    `${project.title} — Levina's Motion Playground`;
+
+
+  projectNumber.textContent =
+    `Project ${project.number}`;
+
+
+  projectCategory.textContent =
+    project.category;
+
+
+  projectTitle.textContent =
+    project.title;
+
+
+  projectSummary.textContent =
+    project.summary;
+
+
+  projectVideo.src =
+    project.video;
+
+
+  renderDetails(
+    project.details
+  );
+
+
+  renderProjectSections(
+    project.sections
+  );
+
+
+  previousProject.href =
+    `project.html?id=${previous.id}`;
+
+
+  previousTitle.textContent =
+    previous.title;
+
+
+  nextProject.href =
+    `project.html?id=${next.id}`;
+
+
+  nextTitle.textContent =
+    next.title;
+
 }
 
 
 /*
-  Event listeners
+  Project-page transparent navigation.
 */
 
-projectTrack.addEventListener(
-  "scroll",
-  handleProjectScroll,
-  { passive: true }
-);
+if (projectTopbar) {
 
-projectTrack.addEventListener(
-  "keydown",
-  handleKeyboardNavigation
-);
-
-soundButton.addEventListener(
-  "click",
-  toggleSound
-);
-
-window.addEventListener(
-  "resize",
-  updateActiveProject
-);
-
-window.addEventListener(
-  "load",
-  updateActiveProject
-);
-
-document.addEventListener(
-  "visibilitychange",
-  handlePageVisibility
-);
+  const updateProjectHeader =
+    () => {
+      updateTransparentHeader(
+        projectTopbar
+      );
+    };
 
 
-/*
-  Run once immediately in case the page
-  has already finished loading.
-*/
+  window.addEventListener(
+    "scroll",
+    updateProjectHeader,
+    {
+      passive: true
+    }
+  );
 
-updateActiveProject();
+
+  updateProjectHeader();
+
+}
+
+
+loadProjectPage();
