@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <meta
+    name="description"
+    content="A collection of motion design and animation projects by Levina Prasetyo."
+  >
+
+  <title>Levina's Motion Playground</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body id="top">
+
+  <!-- Header -->
+  <header class="site-header">
+    <a class="logo" href="#top" aria-label="Return to homepage">
+      LP
+    </a>
+
+    <p class="project-counter" aria-live="polite">
+      <span id="current-project">01</span>
+      <span aria-hidden="true"> / </span>
+      <span id="total-projects">06</span>
+    </p>
+
+    <button
+      class="sound-button"
+      id="sound-toggle"
+      type="button"
+      aria-pressed="false"
+    >
+      Sound off
+    </button>
+  </header>
+
+
+  <main>
+
+    <!-- Introduction -->
+    <section class="hero">
+      <p class="eyebrow">Motion Design Portfolio</p>
+
+      <h1>
+        Levina's<br>
+        Motion Playground
+      </h1>
+
+      <p class="introduction">
+        A collection of motion graphics, animation, typography,
+        and visual experiments by Levina Prasetyo.
+      </p>
+
+      <p class="scroll-instruction">
+        Scroll horizontally to explore
+        <span aria-hidden="true">→</span>
+      </p>
+    </section>
+
+
+    <!-- Motion projects -->
+    <section
+      class="portfolio"
+      aria-labelledby="projects-title"
+    >
+      <h2 class="visually-hidden" id="projects-title">
+        Selected motion projects
+      </h2>
+
+      <div
+        class="project-track"
+        id="project-track"
+        tabindex="0"
+        aria-label="Horizontal project gallery"
+      >
+
+        <!-- Centers the first project -->
+        <div class="edge-spacer" aria-hidden="true"></div>
+
+
+        <!-- Project 1 -->
+        <article class="project-card">
+          <div class="video-frame">
+            <video
+              class="project-video"
+              muted
+              loop
+              playsinline
+              preload="metadata"
+              aria-label="Semanis Goela motion project"
+            >
+              <source
+                src="assets/videos/semanis-goela.mp4"
+                type="video/mp4"
+              >
+
+              Your browser does not support HTML video.
+            </video>
+
+            <span class="play-status" aria-hidden="true">
+              Playing
+            </span>
+          </div>
+
+          <div class="project-information">
+            <div>
+              <p class="project-number">01</p>
+              <h3>Semanis Goela</h3>
+            </div>
+
+            <p class="project-type">
+              Motion Graphics
+            </p>
+          </div>
+        </article>
+
+
+        <!-- Project 2 -->
+        <article class="project-card">
+          <div class="video-frame">
+            <video
+              class="project-video"
+              muted
+              loop
+              playsinline
+              preload="metadata"
+              aria-label="Camera Panning animation project"
+            >
+              <source
+                src="assets/videos/camera-panning.mp4"
+                type="video/mp4"
+              >
+
+              Your browser does not support HTML video.
+            </video>
+
+            <span class="play-status" aria-hidden="true">
+              Playing
+            </span>
+          </div>
+
+          <div class="project-information">
+            <div>
+              <p class="project-number">02</p>
+              <h3>Camera Panning</h3>
+            </div>
+
+            <p class="project-type">
+              Animation Study
+            </p>
+          </div>
+        </article>
+
+
+        <!-- Project 3 -->
+        <article class="project-card">
+          <div class="video-frame">
+            <video
+              class="project-video"
+              muted
+              loop
+              playsinline
+              preload="metadata"
+              aria-label="PPG Opening motion project"
+            >
+              <source
+                src="assets/videos/ppg-opening.mov"
+                type="video/mp4"
+              >
+
+              Your browser does not support HTML video.
+            </video>
+
+            <span class="play-status" aria-hidden="true">
+              Playing
+            </span>
+          </div>
+
+          <div class="project-information">
+            <div>
+              <p class="project-number">03</p>
+              <h3>PPG Opening</h3>
+            </div>
+
+            <p class="project-type">
+              Title Sequence
+            </p>
+          </div>
+        </article>
+
+
+        <!-- Project 4 -->
+        <article class="project-card">
+          <div class="video-frame">
+            <video
+              class="project-video"
+              muted
+              loop
+              playsinline
+              preload="metadata"
+              aria-label="Pinball Animation motion project"
+            >
+              <source
+                src="assets/videos/pinball-animation.mp4"
+                type="video/mp4"
+              >
+
+              Your browser does not support HTML video.
+            </video>
+
+            <span class="play-status" aria-hidden="true">
+              Playing
+            </span>
+          </div>
+
+          <div class="project-information">
+            <div>
+              <p class="project-number">04</p>
+              <h3>Pinball Animation</h3>
+            </div>
+
+            <p class="project-type">
+              3D Animation
+            </p>
+          </div>
+        </article>
+
+
+        <!-- Project 5 -->
+        <article class="project-card">
+          <div class="video-frame">
+            <video
+              class="project-video"
+              muted
+              loop
+              playsinline
+              preload="metadata"
+              aria-label="Abstract motion project"
+            >
+              <source
+                src="assets/videos/abstract.mp4"
+                type="video/mp4"
+              >
+
+              Your browser does not support HTML video.
+            </video>
+
+            <span class="play-status" aria-hidden="true">
+              Playing
+            </span>
+          </div>
+
+          <div class="project-information">
+            <div>
+              <p class="project-number">05</p>
+              <h3>Abstract</h3>
+            </div>
+
+            <p class="project-type">
+              Visual Experiment
+            </p>
+          </div>
+        </article>
+
+
+        <!-- Project 6 -->
+        <article class="project-card">
+          <div class="video-frame">
+            <video
+              class="project-video"
+              muted
+              loop
+              playsinline
+              preload="metadata"
+              aria-label="Take A Chance With Me kinetic typography project"
+            >
+              <source
+                src="assets/videos/take-a-chance-with-me.mp4"
+                type="video/mp4"
+              >
+
+              Your browser does not support HTML video.
+            </video>
+
+            <span class="play-status" aria-hidden="true">
+              Playing
+            </span>
+          </div>
+
+          <div class="project-information">
+            <div>
+              <p class="project-number">06</p>
+              <h3>Take A Chance With Me</h3>
+            </div>
+
+            <p class="project-type">
+              Kinetic Typography
+            </p>
+          </div>
+        </article>
+
+
+        <!-- Centers the last project -->
+        <div class="edge-spacer" aria-hidden="true"></div>
+
+      </div>
+    </section>
+
+
+    <!-- About -->
+    <section class="about">
+      <p class="eyebrow">About</p>
+
+      <div class="about-layout">
+        <h2>
+          Communication designer exploring movement,
+          typography, and visual storytelling.
+        </h2>
+
+        <p>
+          I am Levina Prasetyo, a Communication Design student
+          based in Seoul. My work explores motion graphics,
+          typography, 3D design, animation, and interactive
+          visual experiences.
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <p class="footer-heading">
+      Let's make something move.
+    </p>
+
+    <div class="footer-links">
+      <a href="mailto:obelialp@gmail.com">
+        Email
+      </a>
+
+      <a
+        href="https://www.instagram.com/vinacoladaaa"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Instagram
+      </a>
+    </div>
+
+    <p class="copyright">
+      © <span id="current-year"></span> Levina Prasetyo
+    </p>
+  </footer>
+
+
+  <script src="script.js"></script>
+
+</body>
+</html>
