@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+  >
+
+  <title>Levina’s Harvest — Interactive Project</title>
+
+  <link
+    rel="stylesheet"
+    href="style.css"
+  >
+</head>
+
+<body>
+
+  <!-- =====================================================
+       MAIN INTERACTIVE ARTWORK
+  ====================================================== -->
+
+  <main id="app">
+
+    <!-- ===================================================
+         CANVAS
+    ==================================================== -->
+
+    <canvas
+      id="fruitCanvas"
+      aria-label="Interactive floating fruit artwork"
+    ></canvas>
+
+
+    <!-- ===================================================
+         TITLE
+    ==================================================== -->
+
+    <button
+      id="titleButton"
+      type="button"
+      aria-label="프로젝트 소개 보기"
+    >
+      <img
+        id="titleImage"
+        src="assets/title-2.png"
+        alt="Levina’s Harvest"
+        draggable="false"
+      >
+    </button>
+
+
+    <!-- ===================================================
+         HOME INSTRUCTIONS
+    ==================================================== -->
+
+    <div id="homeInstructions">
+
+      <span class="homeHint hintTitle">
+        제목 눌러봤어요? ↗
+      </span>
+
+      <span class="homeHint hintBackground">
+        <strong>B</strong>를 누르면…?
+      </span>
+
+      <span class="homeHint hintSpace">
+        <strong>SPACE BAR</strong>는?<br>
+        아 어지럽다...
+      </span>
+
+    </div>
+
+
+    <!-- ===================================================
+         FRUIT INFORMATION OVERLAY
+    ==================================================== -->
+
+    <section
+      id="fruitInfoOverlay"
+      class="overlay hidden"
+      aria-hidden="true"
+    >
+
+      <button
+        id="fruitInfoClose"
+        class="closeButton"
+        type="button"
+        aria-label="과일 정보 닫기"
+      >
+        ×
+      </button>
+
+
+      <div id="fruitInfoContent">
+
+        <h2 id="fruitInfoName">
+          FRUIT
+        </h2>
+
+
+        <img
+          id="fruitInfoImage"
+          src=""
+          alt=""
+          draggable="false"
+        >
+
+
+        <p id="fruitInfoSubtitle"></p>
+
+      </div>
+
+    </section>
+
+    <!-- ===================================================
+         INTRODUCTION OVERLAY
+    ==================================================== -->
+
+    <section
+      id="introductionOverlay"
+      class="overlay hidden"
+      aria-hidden="true"
+    >
+
+      <div id="introductionCard">
+
+        <button
+          id="introductionClose"
+          type="button"
+          aria-label="소개 닫기"
+        >
+          ×
+        </button>
+
+
+        <img
+          id="introductionGif"
+          src="assets/intro.gif"
+          alt=""
+          draggable="false"
+        >
+
+
+        <div id="introductionTextGroup">
+
+          <h2 id="introductionTitle">
+            Hello!
+          </h2>
+
+
+          <p id="introductionText">커뮤니케이션 디자인학과 23학번 레비나입니다!
+    이 인터랙티브 웹에 대해 어떻게 생각하시나요?
+
+    저는 지금 4학년이라 졸업전시도 같이 준비하고 있거든요... 12월초에 할 예정이니 많은 많은 관심 부탁드립니다!!
+
+    그리고 혹시 저에게 개인적으로 연락하고 싶으신 분은 @levinasong으로 디엠 주세요! 감사합니다!!</p>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- =====================================================
+       JAVASCRIPT
+  ====================================================== -->
+
+  <script src="script.js"></script>
+
+</body>
+
+</html>

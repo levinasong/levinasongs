@@ -1786,3 +1786,40 @@ button:focus-visible {
   outline-offset:
     5px;
 }
+/* Additional portfolio projects */
+[hidden] { display: none !important; }
+.draft-project-cover { display:flex; flex-direction:column; justify-content:space-between; aspect-ratio:16/9; padding:clamp(24px,4vw,56px); background:#e5e1d8; color:var(--text); }
+.draft-project-cover strong { font-size:clamp(2rem,5vw,5rem); font-weight:400; line-height:1; letter-spacing:-.055em; }
+.draft-project-cover span { font-size:.875rem; }
+.tarot-graphics-card { background:#29243b; }
+.somoim-project { display:grid; grid-template-columns:1fr 1fr; gap:clamp(24px,5vw,80px); border-top:1px solid var(--border); padding-top:40px; align-items:start; }
+.somoim-project h3 { font-size:clamp(2.5rem,5vw,5rem); font-weight:400; letter-spacing:-.055em; margin:0 0 24px; }
+.somoim-project p, .fruits-notes p { font-size:1rem; line-height:1.65; }
+.instagram-embed-wrap { min-width:0; }
+.instagram-embed-wrap .instagram-media { width:100% !important; min-width:0 !important; margin:0 !important; }
+.fruits-notes { margin:0 var(--page-padding); padding:48px 0 100px; border-top:1px solid var(--border); }
+.fruits-notes h2 { font-size:clamp(2rem,4vw,4rem); font-weight:400; letter-spacing:-.04em; }
+@media(max-width:760px) { .somoim-project { grid-template-columns:1fr; } }
+
+/* Levina’s Harvest project archive */
+.harvest-preview { display:block; }
+.harvest-preview img, .harvest-gallery img { display:block; width:100%; height:auto; }
+.harvest-video { display:block; width:100%; height:auto; max-height:85vh; background:#111; }
+.harvest-gallery { display:grid; grid-template-columns:1fr; gap:48px; }
+.harvest-gallery figure { margin:0; }
+.harvest-gallery figcaption { margin-top:12px; color:var(--secondary-text); font-size:.875rem; line-height:1.5; }
+.harvest-page .project-topbar-inner > a { font-size:.875rem; }
+.harvest-page .fruits-notes { padding-bottom:72px; }
+.harvest-page a:focus-visible, .harvest-preview:focus-visible { outline:2px solid currentColor; outline-offset:5px; }
+@media(max-width:760px) { .harvest-gallery { gap:28px; } .harvest-page .project-topbar-inner > a { font-size:.75rem; } }
+
+/* Embedded Harvest artwork */
+.harvest-interactive-actions { display:flex; align-items:center; flex-wrap:wrap; gap:24px; margin:24px 0; }
+.harvest-interactive-actions button { padding:14px 22px; background:var(--text); color:var(--background); border:1px solid var(--text); font:inherit; cursor:pointer; }
+.harvest-interactive-actions a { text-decoration:underline; text-underline-offset:4px; }
+.harvest-interactive-stage { background:#fffbe5; width:100%; aspect-ratio:16/10; }
+.harvest-interactive-stage > img { display:block; width:100%; height:100%; object-fit:contain; }
+.harvest-interactive-stage iframe { display:block; width:100%; height:100%; border:0; }
+.harvest-interactive-status { color:var(--secondary-text); }
+.harvest-page kbd { font-family:inherit; padding:2px 6px; border:1px solid var(--border); border-radius:3px; }
+@media(max-width:760px) { .harvest-interactive-stage { aspect-ratio:3/4; } }

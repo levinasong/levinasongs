@@ -909,7 +909,7 @@ const projects = [
       "Title Sequence",
 
     video:
-      "assets/videos/ppg-opening.mp4",
+      "assets/videos/ppg-opening.mov",
 
     summary:
       "A motion-design project exploring energetic title-sequence pacing, graphic transitions, and a character-inspired visual language.",
@@ -1109,7 +1109,50 @@ const projects = [
 
     ]
   }
-
+,
+{
+  "id": "indomie",
+  "number": "07",
+  "title": "Indomie Advertisement",
+  "category": "Advertisement",
+  "video": "assets/videos/indomie.mp4",
+  "summary": "An advertisement project for Indomie.",
+  "details": [
+    [
+      "Project",
+      "Personal work"
+    ]
+  ],
+  "sections": []
+},
+{
+  "id": "graduation-game",
+  "number": "08",
+  "title": "Graduation Game",
+  "category": "Game",
+  "video": null,
+  "summary": "A personal game project.",
+  "details": [
+    [
+      "Project",
+      "Personal work"
+    ],
+    [
+      "Status",
+      "Portfolio preview in preparation"
+    ]
+  ],
+  "sections": [
+    {
+      "type": "text",
+      "label": "Project preview",
+      "title": "More about the game, coming soon.",
+      "paragraphs": [
+        "Gameplay and project documentation will be added here."
+      ]
+    }
+  ]
+}
 ];
 
 
@@ -1505,8 +1548,11 @@ function loadProjectPage() {
     project.summary;
 
 
-  projectVideo.src =
-    project.video;
+  if (project.video) {
+    projectVideo.src = project.video;
+  } else {
+    projectVideo.closest(".case-study-video").hidden = true;
+  }
 
 
   renderDetails(
