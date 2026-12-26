@@ -1113,7 +1113,7 @@ const projects = [
 {
   "id": "indomie",
   "number": "07",
-  "title": "Indomie Advertisement",
+  "title": "Indomie: Your Taste, Your Way",
   "category": "Advertisement",
   "video": "assets/videos/indomie.mp4",
   "summary": "An advertisement project for Indomie.",
@@ -1128,10 +1128,10 @@ const projects = [
 {
   "id": "graduation-game",
   "number": "08",
-  "title": "Graduation Game",
-  "category": "Game",
+  "title": "A Taste of Home",
+  "category": "Graduation Project · Game Design",
   "video": null,
-  "summary": "A personal game project.",
+  "summary": "A Taste of Home — a personal graduation game project.",
   "details": [
     [
       "Project",
@@ -1143,13 +1143,12 @@ const projects = [
     ]
   ],
   "sections": [
+    {"type":"featureImage","label":"A Taste of Home","image":"assets/images/a-taste-of-home.webp","alt":"Interior artwork from A Taste of Home","caption":"Project introduction artwork","paragraphs":[]},
     {
       "type": "text",
-      "label": "Project preview",
-      "title": "More about the game, coming soon.",
-      "paragraphs": [
-        "Gameplay and project documentation will be added here."
-      ]
+      "label": "Project artwork",
+      "title": "A Taste of Home",
+      "paragraphs": ["A personal graduation project exploring game design."]
     }
   ]
 }
@@ -1533,7 +1532,7 @@ function loadProjectPage() {
 
 
   projectNumber.textContent =
-    `Project ${project.number}`;
+    project.id === "graduation-game" ? "Graduation Project" : `Project ${project.number}`;
 
 
   projectCategory.textContent =

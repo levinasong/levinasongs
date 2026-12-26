@@ -1823,3 +1823,14 @@ button:focus-visible {
 .harvest-interactive-status { color:var(--secondary-text); }
 .harvest-page kbd { font-family:inherit; padding:2px 6px; border:1px solid var(--border); border-radius:3px; }
 @media(max-width:760px) { .harvest-interactive-stage { aspect-ratio:3/4; } }
+
+/* Standalone graduation project below the motion gallery */
+.graduation-section { margin:0 var(--page-padding); padding:80px 0 120px; border-top:1px solid var(--border); }
+.graduation-feature { display:block; }
+.graduation-feature > img { display:block; width:100%; height:auto; max-height:72vh; object-fit:contain; background:#e7c372; }
+.graduation-caption { display:flex; justify-content:space-between; align-items:center; gap:24px; padding-top:24px; }
+.graduation-caption .eyebrow { margin-bottom:12px; }
+.graduation-caption h3 { font-size:clamp(2rem,5vw,5rem); font-weight:400; letter-spacing:-.055em; margin:0; }
+.graduation-caption > span { font-size:2.5rem; }
+.graduation-feature:focus-visible { outline:2px solid currentColor; outline-offset:6px; }
+@media(max-width:760px) { .graduation-section { padding:48px 0 72px; } }
