@@ -225,18 +225,18 @@ function updateHomepageSoundButton() {
   );
 
 
+  const isKorean = document.documentElement.lang === "ko";
+
   soundToggle.setAttribute(
     "aria-label",
-    homepageSoundEnabled
-      ? "Turn sound off"
-      : "Turn sound on"
+    isKorean
+      ? (homepageSoundEnabled ? "소리 끄기" : "소리 켜기")
+      : (homepageSoundEnabled ? "Turn sound off" : "Turn sound on")
   );
 
-
-  soundToggle.textContent =
-    homepageSoundEnabled
-      ? "Sound on"
-      : "Sound off";
+  soundToggle.textContent = isKorean
+    ? (homepageSoundEnabled ? "소리 켜짐" : "소리 꺼짐")
+    : (homepageSoundEnabled ? "Sound on" : "Sound off");
 }
 
 
@@ -932,17 +932,34 @@ const projects = [
     sections: [
 
       {
-        type:
-          "comingSoon",
+        type: "gallery",
+        label: "01 — Storyboard",
+        layout: "storyboard",
+        images: [
+          { src: "assets/images/ppg-storyboard-01.png", alt: "Storyboard frame 1: sugar, chemicals, and playful symbols" },
+          { src: "assets/images/ppg-storyboard-02.png", alt: "Storyboard frame 2: Chemical X" },
+          { src: "assets/images/ppg-storyboard-03.png", alt: "Storyboard frame 3: the Powerpuff Girls enter" },
+          { src: "assets/images/ppg-storyboard-04.png", alt: "Storyboard frame 4: Blossom" },
+          { src: "assets/images/ppg-storyboard-05.png", alt: "Storyboard frame 5: Bubbles" },
+          { src: "assets/images/ppg-storyboard-06.png", alt: "Storyboard frame 6: Buttercup" },
+          { src: "assets/images/ppg-storyboard-07.png", alt: "Storyboard frame 7: title and characters" },
+          { src: "assets/images/ppg-storyboard-08.png", alt: "Storyboard frame 8: final title reveal" }
+        ]
+      },
 
-        label:
-          "Process",
-
-        title:
-          "Behind-the-scenes material coming soon.",
-
-        paragraph:
-          "Add your concept explanation, storyboard, style frames, animation tests, software, and final still images here when they are ready."
+      {
+        type: "gallery",
+        label: "02 — Style Frames",
+        layout: "fullWidth",
+        images: [
+          { src: "assets/images/ppg-style-frame-01.jpg", alt: "Style frame 1: sugar, spice, and everything nice" },
+          { src: "assets/images/ppg-style-frame-02.jpg", alt: "Style frame 2: Chemical X" },
+          { src: "assets/images/ppg-style-frame-03.jpg", alt: "Style frame 3: the Powerpuff Girls" },
+          { src: "assets/images/ppg-style-frame-04.jpg", alt: "Style frame 4: Blossom" },
+          { src: "assets/images/ppg-style-frame-05.jpg", alt: "Style frame 5: Bubbles" },
+          { src: "assets/images/ppg-style-frame-06.jpg", alt: "Style frame 6: Buttercup" },
+          { src: "assets/images/ppg-style-frame-07.jpg", alt: "Style frame 7: final title reveal" }
+        ]
       }
 
     ]
@@ -986,17 +1003,21 @@ const projects = [
     sections: [
 
       {
-        type:
-          "comingSoon",
+        type: "gallery",
+        label: "01 — Planning",
+        layout: "fullWidth",
+        images: [
+          { src: "assets/images/pinball-planning.png", alt: "Pinball animation plan with movement paths and notes" }
+        ]
+      },
 
-        label:
-          "Process",
-
-        title:
-          "Behind-the-scenes material coming soon.",
-
-        paragraph:
-          "Add your sketches, movement tests, timing experiments, design development, and final still images here when they are ready."
+      {
+        type: "gallery",
+        label: "02 — Design",
+        layout: "fullWidth",
+        images: [
+          { src: "assets/images/pinball-design.png", alt: "Final pinball scene design" }
+        ]
       }
 
     ]
@@ -1094,17 +1115,48 @@ const projects = [
     sections: [
 
       {
-        type:
-          "comingSoon",
+        type: "gallery",
+        label: "01 — References",
+        images: [
+          { src: "assets/images/chance-reference-image.png", alt: "Visual references from the planning document" },
+          { src: "assets/images/chance-reference-typography.png", alt: "Typography references from the planning document" }
+        ]
+      },
 
-        label:
-          "Process",
+      {
+        type: "gallery",
+        label: "02 — Storyboard",
+        layout: "storyboard",
+        images: [
+          { src: "assets/images/chance-storyboard-01.png", alt: "Storyboard frame 1: Doesn't know that I'd stop" },
+          { src: "assets/images/chance-storyboard-02.png", alt: "Storyboard frame 2: Time and space" },
+          { src: "assets/images/chance-storyboard-03.png", alt: "Storyboard frame 3: Space stretches" },
+          { src: "assets/images/chance-storyboard-04.png", alt: "Storyboard frame 4: Just to make him smile" },
+          { src: "assets/images/chance-storyboard-05.png", alt: "Storyboard frame 5: Make him smile" },
+          { src: "assets/images/chance-storyboard-06.png", alt: "Storyboard frame 6: A smile appears" },
+          { src: "assets/images/chance-storyboard-07.png", alt: "Storyboard frame 7: Text messages" },
+          { src: "assets/images/chance-storyboard-08.png", alt: "Storyboard frame 8: Oh why can't you for once" },
+          { src: "assets/images/chance-storyboard-09.png", alt: "Storyboard frame 9: Disregard the world" },
+          { src: "assets/images/chance-storyboard-10.png", alt: "Storyboard frame 10: And" },
+          { src: "assets/images/chance-storyboard-11.png", alt: "Storyboard frame 11: Run" },
+          { src: "assets/images/chance-storyboard-12.png", alt: "Storyboard frame 12: What you know is real" },
+          { src: "assets/images/chance-storyboard-13.png", alt: "Storyboard frame 13: Take a chance with me" }
+        ]
+      },
 
-        title:
-          "Behind-the-scenes material coming soon.",
-
-        paragraph:
-          "Add your typographic choices, lyric breakdown, timing tests, style frames, animation process, and final still images here when they are ready."
+      {
+        type: "gallery",
+        label: "03 — Style Frames",
+        layout: "fullWidth",
+        images: [
+          { src: "assets/images/chance-style-frame-01.png", alt: "Style frame 1: Doesn't know that I'd stop" },
+          { src: "assets/images/chance-style-frame-03.png", alt: "Style frame 2: Time and space" },
+          { src: "assets/images/chance-style-frame-02.png", alt: "Style frame 3: Space stretches" },
+          { src: "assets/images/chance-style-frame-04.png", alt: "Style frame 4: Make him smile" },
+          { src: "assets/images/chance-style-frame-05.png", alt: "Style frame 5: Text messages" },
+          { src: "assets/images/chance-style-frame-06.png", alt: "Style frame 6: What you know is real" },
+          { src: "assets/images/chance-style-frame-07.png", alt: "Style frame 7: Take a chance with me" }
+        ]
       }
 
     ]
@@ -1124,33 +1176,6 @@ const projects = [
     ]
   ],
   "sections": []
-},
-{
-  "id": "graduation-game",
-  "number": "08",
-  "title": "A Taste of Home",
-  "category": "Graduation Project · Game Design",
-  "video": null,
-  "summary": "A Taste of Home — a personal graduation game project.",
-  "details": [
-    [
-      "Project",
-      "Personal work"
-    ],
-    [
-      "Status",
-      "Portfolio preview in preparation"
-    ]
-  ],
-  "sections": [
-    {"type":"featureImage","label":"A Taste of Home","image":"assets/images/a-taste-of-home.webp","alt":"Interior artwork from A Taste of Home","caption":"Project introduction artwork","paragraphs":[]},
-    {
-      "type": "text",
-      "label": "Project artwork",
-      "title": "A Taste of Home",
-      "paragraphs": ["A personal graduation project exploring game design."]
-    }
-  ]
 }
 ];
 
@@ -1186,12 +1211,6 @@ const projectCategory =
 const projectSummary =
   document.getElementById(
     "project-summary"
-  );
-
-
-const projectDetails =
-  document.getElementById(
-    "project-details"
   );
 
 
@@ -1234,33 +1253,6 @@ const nextTitle =
 /* =========================================================
    Project rendering functions
 ========================================================= */
-
-function renderDetails(details) {
-  if (!projectDetails) {
-    return;
-  }
-
-
-  projectDetails.innerHTML =
-    details
-      .map(
-        (
-          [
-            term,
-            description
-          ]
-        ) => {
-          return `
-            <div>
-              <dt>${term}</dt>
-              <dd>${description}</dd>
-            </div>
-          `;
-        }
-      )
-      .join("");
-}
-
 
 function renderTextSection(section) {
   const paragraphs =
@@ -1346,6 +1338,10 @@ function renderFeatureImageSection(
 function renderGallerySection(
   section
 ) {
+  const layoutClass = section.layout
+    ? ` case-study-gallery-${section.layout}`
+    : "";
+
   const images =
     section.images
       .map(
@@ -1362,6 +1358,7 @@ function renderGallerySection(
               <img
                 src="${image.src}"
                 alt="${image.alt}"
+                loading="lazy"
               >
 
             </figure>
@@ -1372,13 +1369,13 @@ function renderGallerySection(
 
 
   return `
-    <section class="case-study-media-section">
+    <section class="case-study-media-section${section.layout === "fullWidth" ? " case-study-media-full-width" : ""}">
 
       <div class="section-label">
         <p>${section.label}</p>
       </div>
 
-      <div class="case-study-gallery">
+      <div class="case-study-gallery${layoutClass}">
         ${images}
       </div>
 
@@ -1501,7 +1498,6 @@ function loadProjectPage() {
   const project =
     projects[safeIndex];
 
-
   const previousIndex =
     (
       safeIndex -
@@ -1532,7 +1528,7 @@ function loadProjectPage() {
 
 
   projectNumber.textContent =
-    project.id === "graduation-game" ? "Graduation Project" : `Project ${project.number}`;
+    `Project ${project.number}`;
 
 
   projectCategory.textContent =
@@ -1542,6 +1538,21 @@ function loadProjectPage() {
   projectTitle.textContent =
     project.title;
 
+  projectTitle.classList.toggle(
+    "chance-project-title",
+    project.id === "take-a-chance-with-me"
+  );
+
+  document.body.classList.toggle(
+    "chance-project-page",
+    project.id === "take-a-chance-with-me"
+  );
+
+  if (project.id === "take-a-chance-with-me") {
+    projectTitle.innerHTML =
+      "<span>Take A Chance</span><span>With Me</span>";
+  }
+
 
   projectSummary.textContent =
     project.summary;
@@ -1549,14 +1560,11 @@ function loadProjectPage() {
 
   if (project.video) {
     projectVideo.src = project.video;
+    projectVideo.muted = true;
+    projectVideo.defaultMuted = true;
   } else {
     projectVideo.closest(".case-study-video").hidden = true;
   }
-
-
-  renderDetails(
-    project.details
-  );
 
 
   renderProjectSections(
@@ -1608,3 +1616,22 @@ if (projectTopbar) {
 
 
 loadProjectPage();
+
+if (projectVideo && !projectVideo.closest('.case-study-video').hidden) {
+  const videoObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.intersectionRatio >= 0.15) {
+        const playRequest = projectVideo.play();
+        if (playRequest && typeof playRequest.catch === 'function') {
+          playRequest.catch(() => {
+            // The video controls remain available if autoplay is blocked.
+          });
+        }
+      } else {
+        projectVideo.pause();
+      }
+    });
+  }, { threshold: [0, 0.15] });
+
+  videoObserver.observe(projectVideo);
+}

@@ -90,6 +90,35 @@ body {
   overflow: hidden;
 }
 
+.interactive-language-switch {
+  position: absolute;
+  top: 24px;
+  right: 28px;
+  z-index: 110;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 10px;
+  color: #75685b;
+  background: rgba(255, 251, 229, .82);
+  font: 600 12px/1.2 Arial, sans-serif;
+  letter-spacing: .08em;
+}
+
+.interactive-language-switch button {
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.interactive-language-switch button[aria-pressed="true"],
+.interactive-language-switch button:hover {
+  color: #443b32;
+}
+
 
 /* =========================================================
    CANVAS
@@ -985,6 +1014,12 @@ body {
 @media (
   max-width: 700px
 ) {
+
+  .interactive-language-switch {
+    top: 18px;
+    right: 12px;
+    font-size: 10px;
+  }
 
   #titleButton {
     top: 18px;

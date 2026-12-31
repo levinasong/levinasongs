@@ -20,111 +20,30 @@
 
   <link
     rel="stylesheet"
-    href="style.css"
+    href="style.css?v=20261231-chance-grid-final"
   >
 </head>
 
 
 <body class="project-page">
 
-  <!-- =====================================================
-       Sticky project navigation
-  ====================================================== -->
+  <header class="site-header" id="project-topbar">
+    <a class="site-logo project-home-link" href="index.html#top" data-project-text="home">Home</a>
 
-  <header
-    class="project-topbar"
-    id="project-topbar"
-  >
+    <div class="harvest-header-right">
+      <nav class="site-navigation" aria-label="Main navigation">
+        <a href="index.html#about" data-project-text="about">About</a>
+        <a href="index.html#work" data-project-text="work">Work</a>
+        <a href="index.html#collaborations" data-project-text="collaborations">Collaborations</a>
+        <a href="index.html#contact" data-project-text="contact">Contact</a>
+      </nav>
 
-    <nav
-      class="project-topbar-inner"
-      aria-label="Project navigation"
-    >
-
-      <!-- Previous project -->
-
-      <a
-        class="topbar-project-link topbar-previous"
-        id="previous-project"
-        href="index.html"
-        rel="prev"
-      >
-
-        <span
-          class="topbar-arrow"
-          aria-hidden="true"
-        >
-          ←
-        </span>
-
-
-        <span class="topbar-link-text">
-
-          <small>
-            Previous
-          </small>
-
-          <strong id="previous-title">
-            Previous Project
-          </strong>
-
-        </span>
-
-      </a>
-
-
-      <!-- Home -->
-
-      <a
-        class="topbar-home"
-        href="index.html#work"
-        aria-label="Return to the project gallery"
-      >
-
-        <span class="topbar-logo">
-          LP
-        </span>
-
-        <span class="topbar-home-label">
-          Home
-        </span>
-
-      </a>
-
-
-      <!-- Next project -->
-
-      <a
-        class="topbar-project-link topbar-next"
-        id="next-project"
-        href="index.html"
-        rel="next"
-      >
-
-        <span class="topbar-link-text">
-
-          <small>
-            Next
-          </small>
-
-          <strong id="next-title">
-            Next Project
-          </strong>
-
-        </span>
-
-
-        <span
-          class="topbar-arrow"
-          aria-hidden="true"
-        >
-          →
-        </span>
-
-      </a>
-
-    </nav>
-
+      <div class="harvest-language-switch" role="group" aria-label="Page language">
+        <button type="button" data-project-lang="en" aria-pressed="true">ENG</button>
+        <span aria-hidden="true">/</span>
+        <button type="button" data-project-lang="ko" aria-pressed="false">KOR</button>
+      </div>
+    </div>
   </header>
 
 
@@ -137,6 +56,10 @@
     <!-- Project title and introduction -->
 
     <section class="case-study-hero">
+
+      <h1 id="project-title">
+        Project Title
+      </h1>
 
       <div class="case-study-label">
 
@@ -151,27 +74,12 @@
       </div>
 
 
-      <h1 id="project-title">
-        Project Title
-      </h1>
-
-
       <div class="case-study-summary">
 
         <p id="project-summary">
           Project summary.
         </p>
 
-
-        <dl
-          class="project-details"
-          id="project-details"
-        >
-          <!--
-            Project information is inserted
-            automatically by script.js.
-          -->
-        </dl>
 
       </div>
 
@@ -184,7 +92,7 @@
 
       <div class="section-label">
 
-        <p>
+        <p data-project-text="finalOutcome">
           Final Outcome
         </p>
 
@@ -197,7 +105,8 @@
           id="project-video"
           controls
           playsinline
-          preload="metadata"
+          muted
+          preload="auto"
         >
           Your browser does not support the video element.
         </video>
@@ -217,6 +126,24 @@
 
   </main>
 
+  <nav class="project-pagination" aria-label="More personal projects">
+    <a class="topbar-project-link topbar-previous" id="previous-project" href="index.html#work" rel="prev">
+      <span class="topbar-arrow" aria-hidden="true">←</span>
+      <span class="topbar-link-text">
+        <small data-project-text="previous">Previous</small>
+        <strong id="previous-title">Previous Project</strong>
+      </span>
+    </a>
+
+    <a class="topbar-project-link topbar-next" id="next-project" href="index.html#work" rel="next">
+      <span class="topbar-link-text">
+        <small data-project-text="next">Next</small>
+        <strong id="next-title">Next Project</strong>
+      </span>
+      <span class="topbar-arrow" aria-hidden="true">→</span>
+    </a>
+  </nav>
+
 
   <!-- =====================================================
        Footer
@@ -224,18 +151,13 @@
 
   <footer class="site-footer">
 
-    <p class="footer-heading">
-      Continue exploring.
-    </p>
-
-
     <div class="footer-links">
 
-      <a href="index.html#work">
+      <a href="index.html#work" data-project-text="allProjects">
         All Projects
       </a>
 
-      <a href="mailto:obelialp@gmail.com">
+      <a href="mailto:levinasong@gmail.com" data-project-text="email">
         Email
       </a>
 
@@ -243,6 +165,7 @@
         href="https://www.instagram.com/vinacoladaaa"
         target="_blank"
         rel="noopener noreferrer"
+        data-project-text="instagram"
       >
         Instagram
       </a>
@@ -257,7 +180,8 @@
   </footer>
 
 
-  <script src="script.js"></script>
+  <script src="script.js?v=20261231-chance-update"></script>
+  <script src="project-language.js?v=20261231-chance-layout"></script>
 
 </body>
 

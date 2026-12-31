@@ -30,15 +30,20 @@
       <!-- LP -->
     </a>
 
-    <nav
-      class="site-navigation"
-      aria-label="Main navigation"
-    >
-      <a href="#about">About</a>
-      <a href="#work">Work</a>
-      <a href="#collaborations">Collaborations</a>
-      <a href="#contact">Contact</a>
-    </nav>
+    <div class="home-header-right">
+      <nav class="site-navigation" aria-label="Main navigation">
+        <a href="#about" data-home-text="about">About</a>
+        <a href="#work" data-home-text="work">Work</a>
+        <a href="#collaborations" data-home-text="collaborations">Collaborations</a>
+        <a href="#contact" data-home-text="contact">Contact</a>
+      </nav>
+
+      <div class="home-language-switch" role="group" aria-label="Page language">
+        <button type="button" data-home-lang="en" aria-pressed="true">ENG</button>
+        <span aria-hidden="true">/</span>
+        <button type="button" data-home-lang="ko" aria-pressed="false">KOR</button>
+      </div>
+    </div>
 
   </header>
 
@@ -49,7 +54,7 @@
 
       <div class="hero-heading">
 
-        <p class="eyebrow">
+        <p class="eyebrow" data-home-text="portfolio">
           Design Portfolio
         </p>
 
@@ -80,19 +85,19 @@
             <!-- Hi! -->
           </p>
 
-          <h2>
+          <h2 data-home-text="greeting">
             Hi, I'm Levina!
           </h2>
 
-          <p>
+          <p data-home-text="introOne">
             I’m a design student with deep interests in digital art and this is my playground.
           </p>
 
-          <p>
+          <p data-home-text="introTwo">
             Due to my backgrounds, I speak Indonesian, English, and Korean fluently!
           </p>
 
-          <p>
+          <p data-home-text="introThree">
             Feel free to scroll through the projects below and click any title to see the process behind it.
           </p>
 
@@ -109,7 +114,7 @@
 
         <div>
 
-          <p class="eyebrow">
+          <p class="eyebrow" data-home-text="displayedWork">
             Displayed Work
           </p>
 
@@ -127,7 +132,7 @@
 
         <div class="section-heading-main">
 
-          <h2>
+          <h2 data-home-text="personalProjects">
             Personal Projects
           </h2>
 
@@ -191,7 +196,7 @@
             </div>
 
 
-            <p class="project-type">
+            <p class="project-type" data-home-text="motion3d">
               3D Motion Graphics
             </p>
 
@@ -240,7 +245,7 @@
             </div>
 
 
-            <p class="project-type">
+            <p class="project-type" data-home-text="motionStudy">
               Motion Study
             </p>
 
@@ -289,7 +294,7 @@
             </div>
 
 
-            <p class="project-type">
+            <p class="project-type" data-home-text="openingTitles">
               Opening Title Sequence
             </p>
 
@@ -338,7 +343,7 @@
             </div>
 
 
-            <p class="project-type">
+            <p class="project-type" data-home-text="motionStudy">
               Motion Study
             </p>
 
@@ -387,7 +392,7 @@
             </div>
 
 
-            <p class="project-type">
+            <p class="project-type" data-home-text="experimentalMotion">
               Experimental Motion
             </p>
 
@@ -436,7 +441,7 @@
             </div>
 
 
-            <p class="project-type">
+            <p class="project-type" data-home-text="kineticTypography">
               Kinetic Typography
             </p>
 
@@ -445,27 +450,44 @@
         </article>
 
 
+        <!-- Project 07 -->
+
         <article class="project-card">
-          <video src="assets/videos/indomie.mp4" muted loop autoplay playsinline preload="metadata" aria-label="Indomie: Your Taste, Your Way"></video>
-          <div class="project-information"><div><p class="project-number">07</p><h3><a class="project-title-link" href="project.html?id=indomie">Indomie: Your Taste, Your Way</a></h3></div><p class="project-type">Advertisement</p></div>
+
+          <video
+            src="assets/videos/indomie.mp4"
+            muted
+            loop
+            autoplay
+            playsinline
+            preload="metadata"
+            aria-label="Indomie: Your Taste, Your Way"
+          ></video>
+
+          <div class="project-information">
+            <div>
+              <p class="project-number">07</p>
+
+              <h3>
+                <a class="project-title-link" href="project.html?id=indomie">
+                  Indomie: Your Taste, Your Way
+                </a>
+              </h3>
+            </div>
+
+            <p class="project-type" data-home-text="advertisement">Advertisement</p>
+          </div>
+
         </article>
       </div>
 
 
-      <p class="horizontal-hint">
+      <p class="horizontal-hint" data-home-text="scrollHint">
         Drag or scroll sideways to explore.
       </p>
 
     </section>
 
-
-    <section class="graduation-section" id="graduation" aria-labelledby="graduation-title">
-      <div class="section-heading"><p class="eyebrow">Personal Work</p><div class="section-heading-main"><h2 id="graduation-title">Graduation Project</h2></div></div>
-      <a class="graduation-feature" href="project.html?id=graduation-game">
-        <img src="assets/images/a-taste-of-home.webp" alt="Warm interior scene from A Taste of Home, with a table, chairs, and potted plants" width="1920" height="1080" loading="lazy">
-        <div class="graduation-caption"><div><p class="eyebrow">Game Design</p><h3>A Taste of Home</h3></div><span aria-hidden="true">↗</span></div>
-      </a>
-    </section>
 
     <section
       class="collaborations"
@@ -474,17 +496,18 @@
 
       <div class="section-heading">
 
-        <p class="eyebrow">
-          Collaborations
-        </p>
-
+        <div class="collaboration-heading-labels">
+          <p class="eyebrow" data-home-text="collaborations">Collaborations</p>
+          <p class="eyebrow" data-home-text="clubActivity">Club Activity</p>
+        </div>
 
         <div class="section-heading-main">
+          <h2 data-home-text="ggaemName">GGAEM</h2>
+        </div>
 
-          <h2>
-            GGAEM
-          </h2>
-
+        <div class="collaboration-heading-meta">
+          <img class="collaboration-corner-logo" src="assets/images/logos/ggaem.svg" alt="" aria-hidden="true">
+          <p class="eyebrow collaboration-type" data-home-text="motionGraphics">Motion Graphics</p>
         </div>
 
       </div>
@@ -643,12 +666,16 @@
           target="_blank"
           rel="noopener noreferrer"
         >
-          <img
+          <video
             class="instagram-card-image"
-            src="assets/images/lowkey-thumb.png"
-            alt="Lowkey kinetic typography project"
-            loading="lazy"
-          >
+            src="assets/videos/lowkey.mp4"
+            poster="assets/images/lowkey-thumb.png"
+            muted
+            loop
+            playsinline
+            preload="none"
+            aria-label="Lowkey video preview"
+          ></video>
 
           <div class="instagram-card-overlay"></div>
 
@@ -659,7 +686,7 @@
 
           <div class="instagram-card-bottom">
             <h3>Lowkey</h3>
-            <p>Kinetic Typography</p>
+            <p data-home-text="kineticTypography">Kinetic Typography</p>
           </div>
         </a>
 
@@ -672,12 +699,16 @@
           target="_blank"
           rel="noopener noreferrer"
         >
-          <img
+          <video
             class="instagram-card-image"
-            src="assets/images/neritic-archive-thumb.png"
-            alt="Tidal Born exhibition project"
-            loading="lazy"
-          >
+            src="assets/videos/neritic-archive.mp4"
+            poster="assets/images/neritic-archive-thumb.png"
+            muted
+            loop
+            playsinline
+            preload="none"
+            aria-label="Tidal Born video preview"
+          ></video>
 
           <div class="instagram-card-overlay"></div>
 
@@ -688,7 +719,7 @@
 
           <div class="instagram-card-bottom">
             <h3>Tidal Born</h3>
-            <p>2025 Heptagon Exhibition</p>
+            <p data-home-text="heptagonExhibition">2025 Heptagon Exhibition</p>
           </div>
         </a>
 
@@ -701,12 +732,16 @@
           target="_blank"
           rel="noopener noreferrer"
         >
-          <img
+          <video
             class="instagram-card-image"
-            src="assets/images/wish-for-christmas-thumb.png"
-            alt="Wish for Christmas collaborative project"
-            loading="lazy"
-          >
+            src="assets/videos/christmas-in-summer.mov"
+            poster="assets/images/wish-for-christmas-thumb.png"
+            muted
+            loop
+            playsinline
+            preload="none"
+            aria-label="Wish for Christmas video preview"
+          ></video>
 
           <div class="instagram-card-overlay"></div>
 
@@ -717,7 +752,7 @@
 
           <div class="instagram-card-bottom">
             <h3>Wish for Christmas</h3>
-            <p>Summer Collaborative Project</p>
+            <p data-home-text="summerCollab">Summer Collaborative Project</p>
           </div>
         </a>
 
@@ -730,12 +765,16 @@
           target="_blank"
           rel="noopener noreferrer"
         >
-          <img
+          <video
             class="instagram-card-image"
-            src="assets/images/colors-emotions-thumb.png"
-            alt="Color's Emotions collaborative project"
-            loading="lazy"
-          >
+            src="assets/videos/colors-emotions.mp4"
+            poster="assets/images/colors-emotions-thumb.png"
+            muted
+            loop
+            playsinline
+            preload="none"
+            aria-label="Color's Emotions video preview"
+          ></video>
 
           <div class="instagram-card-overlay"></div>
 
@@ -746,27 +785,97 @@
 
           <div class="instagram-card-bottom">
             <h3>Color's Emotions</h3>
-            <p>Project: Pink</p>
+            <p data-home-text="projectPink">Project: Pink</p>
           </div>
         </a>
 
 
-        <a class="instagram-card" href="https://www.instagram.com/reel/DcBOoTszVt3/" target="_blank" rel="noopener noreferrer">
-          <video class="instagram-card-image" src="assets/videos/tarot-star.mp4" muted loop autoplay playsinline preload="metadata" aria-label="The Star relay video"></video>
+        <a
+          class="instagram-card"
+          href="https://www.instagram.com/reel/DcBOoTszVt3/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <video
+            class="instagram-card-image"
+            src="assets/videos/tarot-star.mp4"
+            poster="assets/images/tarot-star-thumb.webp"
+            muted
+            loop
+            playsinline
+            preload="metadata"
+            aria-label="The Star relay video"
+          ></video>
+
           <div class="instagram-card-overlay"></div>
-          <div class="instagram-card-top"><span>05</span><span aria-hidden="true">↗</span></div>
-          <div class="instagram-card-bottom"><h3>The Star</h3><p>Relay Video</p></div>
+
+          <div class="instagram-card-top">
+            <span>05</span>
+            <span aria-hidden="true">↗</span>
+          </div>
+
+          <div class="instagram-card-bottom">
+            <h3>The Star</h3>
+            <p data-home-text="relayVideo">Relay Video</p>
+          </div>
         </a>
       </div>
 
     </section>
 
 
-    <section class="collaborations" id="somoim" aria-labelledby="somoim-title">
-      <div class="section-heading"><p class="eyebrow">Collaborations</p><div class="section-heading-main"><h2 id="somoim-title">SOMOIM</h2></div></div>
+    <section
+      class="collaborations"
+      id="somoim"
+      aria-labelledby="somoim-title"
+    >
+      <div class="section-heading">
+        <div class="collaboration-heading-labels">
+          <p class="eyebrow" data-home-text="collaborations">Collaborations</p>
+          <p class="eyebrow" data-home-text="clubActivity">Club Activity</p>
+        </div>
+
+        <div class="section-heading-main">
+          <h2 id="somoim-title" data-home-text="somoimName">SOMOIM</h2>
+        </div>
+
+        <div class="collaboration-heading-meta">
+          <img class="collaboration-corner-logo" src="assets/images/logos/somoim.svg" alt="" aria-hidden="true">
+          <p class="eyebrow collaboration-type" data-home-text="typography">Typography</p>
+        </div>
+      </div>
+
       <div class="somoim-project">
-        <div><p class="eyebrow">Typography</p><h3>Levina’s Harvest</h3><p>A fruit-inspired typography project exhibited with SOMOIM.</p><a class="project-title-link" href="fruits-typography.html">Explore the project</a></div>
-        <a class="harvest-preview" href="fruits-typography.html" aria-label="Explore Levina’s Harvest"><img src="assets/images/levinas-harvest/poster.webp" alt="Levina’s Harvest poster and fruit-shaped typography designs" width="1920" height="1080" loading="lazy"></a>
+        <div>
+          <h3>
+            <a class="project-title-link" href="fruits-typography.html" data-home-text="exploreProject">Levina’s Harvest</a>
+          </h3>
+          <p data-home-text="somoimDescription">A personal typography exhibition based on a decided theme, made into an interactive website.</p>
+        </div>
+
+        <a class="harvest-fruit-preview" href="fruits-typography.html" aria-label="View Levina’s Harvest fruit designs">
+          <img
+            src="assets/images/levinas-harvest/fruit-typography.png"
+            alt="Nine colorful fruit designs from Levina’s Harvest"
+            width="1920"
+            height="1080"
+            loading="lazy"
+          >
+        </a>
+
+        <a
+          class="harvest-preview"
+          href="fruits-typography.html"
+          aria-label="Explore Levina’s Harvest"
+        >
+          <img
+            src="assets/images/levinas-harvest/main-poster.jpg"
+            alt="Main Levina’s Harvest poster with colorful fruit lettering"
+            width="1684"
+            height="2384"
+            loading="lazy"
+          >
+        </a>
       </div>
     </section>
   </main>
@@ -784,7 +893,7 @@
 
     <div class="footer-links">
 
-      <a href="mailto:obelialp@gmail.com">
+      <a href="mailto:levinasong@gmail.com" data-home-text="email">
         Email
       </a>
 
@@ -792,11 +901,12 @@
         href="https://www.instagram.com/vinacoladaaa"
         target="_blank"
         rel="noopener noreferrer"
+        data-home-text="instagram"
       >
         Instagram
       </a>
 
-      <a href="#top">
+      <a href="#top" data-home-text="backToTop">
         Back to top
       </a>
 
@@ -811,6 +921,8 @@
 
 
   <script src="script.js"></script>
+  <script src="home-language.js"></script>
+  <script src="ggaem-previews.js"></script>
 
 
 </body>

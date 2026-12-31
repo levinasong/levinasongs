@@ -4007,7 +4007,9 @@ function drawBackground() {
 
 function drawFruitHint() {
   const text =
-    "과일을 클릭해 보세요!!";
+    document.documentElement.lang === "en"
+      ? "Click a fruit!"
+      : "과일을 클릭해 보세요!!";
 
 
   /*
@@ -4210,7 +4212,9 @@ function openFruitInformation(
 
 
   fruitInfoSubtitle.textContent =
-    fruit.subtitle;
+    document.documentElement.lang === "en"
+      ? (window.interactiveEnglishFruitSubtitles?.[fruit.name] || fruit.subtitle)
+      : fruit.subtitle;
 
 
   if (

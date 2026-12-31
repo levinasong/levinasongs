@@ -1230,51 +1230,6 @@ button {
 }
 
 
-.project-details {
-  margin: 0;
-}
-
-
-.project-details div {
-  display: grid;
-
-  grid-template-columns:
-    0.35fr
-    0.65fr;
-
-  gap: 20px;
-
-  padding:
-    14px
-    0;
-
-  border-top: 1px solid var(--border);
-}
-
-
-.project-details div:last-child {
-  border-bottom: 1px solid var(--border);
-}
-
-
-.project-details dt {
-  color: var(--secondary-text);
-
-  font-size: 0.65rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-}
-
-
-.project-details dd {
-  margin: 0;
-
-  font-size: 0.85rem;
-  line-height: 1.5;
-}
-
-
 .case-study-video,
 .case-study-section,
 .case-study-media-section,
@@ -1684,13 +1639,6 @@ button {
   }
 
 
-  .project-details div {
-    grid-template-columns: 1fr;
-
-    gap: 7px;
-  }
-
-
   .case-study-gallery {
     grid-template-columns: 1fr;
   }
@@ -1787,50 +1735,954 @@ button:focus-visible {
     5px;
 }
 /* Additional portfolio projects */
-[hidden] { display: none !important; }
-.draft-project-cover { display:flex; flex-direction:column; justify-content:space-between; aspect-ratio:16/9; padding:clamp(24px,4vw,56px); background:#e5e1d8; color:var(--text); }
-.draft-project-cover strong { font-size:clamp(2rem,5vw,5rem); font-weight:400; line-height:1; letter-spacing:-.055em; }
-.draft-project-cover span { font-size:.875rem; }
-.tarot-graphics-card { background:#29243b; }
-.somoim-project { display:grid; grid-template-columns:1fr 1fr; gap:clamp(24px,5vw,80px); border-top:1px solid var(--border); padding-top:40px; align-items:start; }
-.somoim-project h3 { font-size:clamp(2.5rem,5vw,5rem); font-weight:400; letter-spacing:-.055em; margin:0 0 24px; }
-.somoim-project p, .fruits-notes p { font-size:1rem; line-height:1.65; }
-.instagram-embed-wrap { min-width:0; }
-.instagram-embed-wrap .instagram-media { width:100% !important; min-width:0 !important; margin:0 !important; }
-.fruits-notes { margin:0 var(--page-padding); padding:48px 0 100px; border-top:1px solid var(--border); }
-.fruits-notes h2 { font-size:clamp(2rem,4vw,4rem); font-weight:400; letter-spacing:-.04em; }
-@media(max-width:760px) { .somoim-project { grid-template-columns:1fr; } }
+[hidden] {
+  display: none !important;
+}
+
+.draft-project-cover {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  aspect-ratio: 16/9;
+  padding: clamp(24px,4vw,56px);
+  background: #e5e1d8;
+  color: var(--text);
+}
+
+.draft-project-cover strong {
+  font-size: clamp(2rem,5vw,5rem);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -.055em;
+}
+
+.draft-project-cover span {
+  font-size: .875rem;
+}
+
+.tarot-graphics-card {
+  background: #29243b;
+}
+
+.somoim-project {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 36%);
+  column-gap: clamp(24px, 3vw, 60px);
+  row-gap: clamp(24px,3vw,44px);
+  border-top: 1px solid var(--border);
+  padding-top: 40px;
+  align-items: start;
+}
+
+.somoim-project > div:first-child {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.somoim-project > .harvest-fruit-preview {
+  grid-column: 1;
+  grid-row: 2;
+  align-self: end;
+}
+
+.somoim-project > .harvest-preview {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: end;
+}
+
+.somoim-project h3 {
+  font-size: clamp(2.5rem,5vw,5rem);
+  font-weight: 400;
+  letter-spacing: -.055em;
+  margin: 0 0 24px;
+}
+
+.somoim-project p, .fruits-notes p {
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+.harvest-fruit-preview {
+  display: block;
+}
+
+.harvest-fruit-preview img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.instagram-embed-wrap {
+  min-width: 0;
+}
+
+.instagram-embed-wrap .instagram-media {
+  width: 100% !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+}
+
+.fruits-notes {
+  margin: 0 var(--page-padding);
+  padding: 48px 0 100px;
+  border-top: 1px solid var(--border);
+}
+
+.fruits-notes h2 {
+  font-size: clamp(2rem,4vw,4rem);
+  font-weight: 400;
+  letter-spacing: -.04em;
+}
+
+@media(max-width:760px) {
+  .somoim-project {
+    grid-template-columns: 1fr;
+  }
+
+  .somoim-project > div:first-child,
+  .somoim-project > .harvest-preview,
+  .somoim-project > .harvest-fruit-preview {
+    grid-column: 1;
+  }
+
+  .somoim-project > div:first-child { grid-row: 1; }
+  .somoim-project > .harvest-preview { grid-row: 2; }
+  .somoim-project > .harvest-fruit-preview { grid-row: 3; }
+}
 
 /* Levina’s Harvest project archive */
-.harvest-preview { display:block; }
-.harvest-preview img, .harvest-gallery img { display:block; width:100%; height:auto; }
-.harvest-video { display:block; width:100%; height:auto; max-height:85vh; background:#111; }
-.harvest-gallery { display:grid; grid-template-columns:1fr; gap:48px; }
-.harvest-gallery figure { margin:0; }
-.harvest-gallery figcaption { margin-top:12px; color:var(--secondary-text); font-size:.875rem; line-height:1.5; }
-.harvest-page .project-topbar-inner > a { font-size:.875rem; }
-.harvest-page .fruits-notes { padding-bottom:72px; }
-.harvest-page a:focus-visible, .harvest-preview:focus-visible { outline:2px solid currentColor; outline-offset:5px; }
-@media(max-width:760px) { .harvest-gallery { gap:28px; } .harvest-page .project-topbar-inner > a { font-size:.75rem; } }
+.harvest-preview {
+  display: block;
+}
+
+.harvest-preview img, .harvest-gallery img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.harvest-video {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 85vh;
+  background: #111;
+}
+
+.harvest-gallery {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 48px;
+}
+
+.harvest-gallery figure {
+  margin: 0;
+}
+
+.harvest-gallery figcaption {
+  margin-top: 12px;
+  color: var(--secondary-text);
+  font-size: .875rem;
+  line-height: 1.5;
+}
+
+.harvest-header-right {
+  display: flex;
+  align-items: center;
+  gap: clamp(24px, 3vw, 48px);
+}
+
+.harvest-language-switch {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+  color: var(--secondary-text);
+  font-size: .66rem;
+  font-weight: 600;
+  letter-spacing: .11em;
+}
+
+.harvest-language-switch button {
+  padding: 8px 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.harvest-language-switch button[aria-pressed="true"],
+.harvest-language-switch button:hover {
+  color: var(--text);
+}
+
+@media (max-width: 760px) {
+  .harvest-header-right { gap: 18px; }
+  .harvest-language-switch { font-size: .56rem; }
+}
+
+@media (max-width: 480px) {
+  .harvest-page .site-navigation a:nth-child(1),
+  .harvest-page .site-navigation a:nth-child(3) {
+    display: none;
+  }
+}
+
+.harvest-page .harvest-home-link {
+  color: var(--secondary-text);
+  font-size: .66rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .11em;
+  text-decoration: none;
+}
+
+.harvest-page .harvest-home-link:hover {
+  color: var(--text);
+}
+
+.harvest-page .fruits-notes {
+  padding-bottom: 72px;
+}
+
+.harvest-page a:focus-visible, .harvest-preview:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 5px;
+}
+
+@media(max-width:760px) {
+  .harvest-gallery {
+    gap: 28px;
+  }
+}
 
 /* Embedded Harvest artwork */
-.harvest-interactive-actions { display:flex; align-items:center; flex-wrap:wrap; gap:24px; margin:24px 0; }
-.harvest-interactive-actions button { padding:14px 22px; background:var(--text); color:var(--background); border:1px solid var(--text); font:inherit; cursor:pointer; }
-.harvest-interactive-actions a { text-decoration:underline; text-underline-offset:4px; }
-.harvest-interactive-stage { background:#fffbe5; width:100%; aspect-ratio:16/10; }
-.harvest-interactive-stage > img { display:block; width:100%; height:100%; object-fit:contain; }
-.harvest-interactive-stage iframe { display:block; width:100%; height:100%; border:0; }
-.harvest-interactive-status { color:var(--secondary-text); }
-.harvest-page kbd { font-family:inherit; padding:2px 6px; border:1px solid var(--border); border-radius:3px; }
-@media(max-width:760px) { .harvest-interactive-stage { aspect-ratio:3/4; } }
+.harvest-interactive-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin: 24px 0;
+}
+
+.harvest-interactive-actions button {
+  padding: 14px 22px;
+  background: var(--text);
+  color: var(--background);
+  border: 1px solid var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.harvest-interactive-actions a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.harvest-interactive-stage {
+  background: #fffbe5;
+  width: 100%;
+  aspect-ratio: 16/10;
+}
+
+.harvest-interactive-stage > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.harvest-interactive-stage iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.harvest-interactive-status {
+  color: var(--secondary-text);
+}
+
+.harvest-page kbd {
+  font-family: inherit;
+  padding: 2px 6px;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+}
+
+@media(max-width:760px) {
+  .harvest-interactive-stage {
+    aspect-ratio: 3/4;
+  }
+}
 
 /* Standalone graduation project below the motion gallery */
-.graduation-section { margin:0 var(--page-padding); padding:80px 0 120px; border-top:1px solid var(--border); }
-.graduation-feature { display:block; }
-.graduation-feature > img { display:block; width:100%; height:auto; max-height:72vh; object-fit:contain; background:#e7c372; }
-.graduation-caption { display:flex; justify-content:space-between; align-items:center; gap:24px; padding-top:24px; }
-.graduation-caption .eyebrow { margin-bottom:12px; }
-.graduation-caption h3 { font-size:clamp(2rem,5vw,5rem); font-weight:400; letter-spacing:-.055em; margin:0; }
-.graduation-caption > span { font-size:2.5rem; }
-.graduation-feature:focus-visible { outline:2px solid currentColor; outline-offset:6px; }
-@media(max-width:760px) { .graduation-section { padding:48px 0 72px; } }
+.graduation-section {
+  margin: 0 var(--page-padding);
+  padding: 80px 0 120px;
+  border-top: 1px solid var(--border);
+}
+
+.graduation-feature {
+  display: block;
+}
+
+.graduation-feature > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 72vh;
+  object-fit: contain;
+  background: #e7c372;
+}
+
+.graduation-caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  padding-top: 24px;
+}
+
+.graduation-caption .eyebrow {
+  margin-bottom: 12px;
+}
+
+.graduation-caption h3 {
+  font-size: clamp(2rem,5vw,5rem);
+  font-weight: 400;
+  letter-spacing: -.055em;
+  margin: 0;
+}
+
+.graduation-caption > span {
+  font-size: 2.5rem;
+}
+
+.graduation-feature:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 6px;
+}
+
+@media(max-width:760px) {
+  .graduation-section {
+    padding: 48px 0 72px;
+  }
+}
+
+/* Full-width Harvest media */
+.harvest-page .fruits-notes {
+  margin-left: 0;
+  margin-right: 0;
+  padding-left: var(--page-padding);
+  padding-right: var(--page-padding);
+}
+
+.harvest-page .harvest-video {
+  width: 100%;
+  max-height: none;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+  background: #fffbe5;
+}
+
+.harvest-page .harvest-gallery img {
+  width: 100%;
+  height: auto;
+}
+
+.graduation-gallery {
+  margin: 0 var(--page-padding);
+  padding: 64px 0;
+}
+
+.graduation-gallery h2 {
+  font-size: clamp(2rem,5vw,5rem);
+  font-weight: 400;
+}
+
+.graduation-stills {
+  display: grid;
+  gap: 24px;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+}
+
+.graduation-stills img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+@media(max-width:760px) {
+  .graduation-stills {
+    grid-template-columns: 1fr;
+  }
+}
+
+.harvest-page .harvest-full-media .harvest-gallery figure {
+  margin: 0 0 48px;
+}
+
+.harvest-page .harvest-full-media .harvest-gallery img {
+  display: block;
+  width: 100%;
+  max-height: none;
+  object-fit: contain;
+}
+
+/* Harvest introduction and interactive artwork */
+.harvest-page .harvest-intro {
+  min-height: 0;
+  padding-top: calc(var(--header-height) + clamp(28px, 5vw, 72px));
+  padding-bottom: 72px;
+}
+
+.harvest-page .harvest-heading {
+  max-width: none;
+  margin: 0;
+  font-size: inherit;
+  letter-spacing: normal;
+  line-height: normal;
+}
+
+.harvest-page .harvest-intro .case-study-label {
+  margin: clamp(48px, 6vw, 80px) 0 0;
+}
+
+.harvest-page .harvest-intro .case-study-summary {
+  display: block;
+  max-width: 980px;
+  margin-top: clamp(22px, 3vw, 40px);
+}
+
+.harvest-page .harvest-intro .case-study-summary > p {
+  max-width: none;
+  font-size: clamp(1rem, 1.3vw, 1.15rem);
+  line-height: 1.45;
+  letter-spacing: 0;
+}
+
+.harvest-page .harvest-intro .case-study-summary > p + p {
+  margin-top: .8em;
+}
+
+.harvest-page .harvest-preview-notes {
+  max-width: 980px;
+  margin-top: clamp(22px, 3vw, 40px);
+}
+
+.harvest-page .harvest-preview-notes p {
+  max-width: 780px;
+  margin: 0;
+  font-size: clamp(1rem, 1.3vw, 1.15rem);
+  line-height: 1.45;
+  letter-spacing: 0;
+}
+
+.harvest-page .harvest-preview-notes p + p {
+  margin-top: .8em;
+}
+
+.harvest-page .harvest-intro .harvest-interactive-actions {
+  margin: 44px 0 18px;
+}
+
+.harvest-page .harvest-interactive-hint {
+  max-width: 780px;
+  margin: 0 0 28px;
+  color: var(--secondary-text);
+  line-height: 1.6;
+}
+
+@media(max-width:760px) {
+  .harvest-page .harvest-intro {
+    padding-bottom: 48px;
+  }
+}
+
+.harvest-interactive-stage [hidden] {
+  display: none;
+}
+
+/* Artwork opens the interactive project in its own tab. */
+.harvest-title-launch {
+  display: block;
+  width: min(760px, 100%);
+  margin: 0 auto;
+  text-align: center;
+  color: inherit;
+  text-decoration: none;
+}
+
+.harvest-title-launch img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform .22s cubic-bezier(.2,1.4,.45,1);
+  transform-origin: center;
+}
+
+.harvest-title-launch:hover img, .harvest-title-launch:focus-visible img {
+  transform: scale(1.085);
+}
+
+.harvest-title-launch:active img {
+  transform: scale(.96);
+  transition-duration: .08s;
+}
+
+.harvest-title-launch span {
+  display: block;
+  margin-top: 16px;
+  font-size: .875rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+@media(prefers-reduced-motion:reduce) {
+  .harvest-title-launch img {
+    transition: none;
+  }
+}
+
+.harvest-page .harvest-full-media > .eyebrow {
+  margin-bottom: 28px;
+}
+
+.harvest-page .harvest-instagram .instagram-embed-wrap {
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+/* Harvest section spacing and artwork finish */
+.harvest-page .fruits-notes > .eyebrow {
+  margin: 0 0 32px;
+}
+
+.harvest-page .harvest-full-media[aria-label="Levina’s Harvest artwork"] .harvest-gallery {
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(20px, 3vw, 44px);
+  overflow-x: auto;
+  padding-bottom: 18px;
+  scroll-snap-type: x proximity;
+}
+
+.harvest-page .harvest-full-media[aria-label="Levina’s Harvest artwork"] .harvest-gallery figure {
+  flex: 0 0 auto;
+  max-width: calc(100vw - 2 * var(--page-padding));
+  margin: 0;
+  scroll-snap-align: start;
+}
+
+.harvest-page .harvest-full-media[aria-label="Levina’s Harvest artwork"] .harvest-gallery img {
+  width: auto;
+  height: auto;
+  max-width: calc(100vw - 2 * var(--page-padding));
+  max-height: min(50vh, 560px);
+}
+
+/* The dark border is part of the source PNG; hide it in the gallery. */
+.harvest-page .harvest-full-media[aria-label="Levina’s Harvest artwork"] .harvest-gallery figure:nth-child(2) img {
+  clip-path: inset(2.2%);
+}
+
+/* Clickable Harvest images */
+.harvest-image-button {
+  display: block;
+  max-width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+}
+
+.harvest-image-button:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 5px;
+}
+
+.harvest-instagram-link {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 12px;
+  color: var(--text);
+  font-size: clamp(1.1rem, 2vw, 1.5rem);
+  text-decoration: none;
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 5px;
+}
+
+.harvest-instagram-link:hover {
+  opacity: .65;
+}
+
+.harvest-lightbox {
+  width: min(94vw, 1200px);
+  max-width: none;
+  max-height: 94vh;
+  padding: 42px 24px 20px;
+  border: 0;
+  background: #f4f1ea;
+  color: var(--text);
+  box-shadow: none;
+}
+
+.harvest-lightbox::backdrop {
+  background: rgba(17, 17, 17, .82);
+}
+
+.harvest-lightbox img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: calc(94vh - 110px);
+  margin: 0 auto;
+  object-fit: contain;
+}
+
+.harvest-lightbox img.is-sub-poster {
+  clip-path: inset(2.2%);
+}
+
+.harvest-lightbox-close {
+  position: absolute;
+  top: 3px;
+  right: 12px;
+  padding: 0 6px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 2rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.harvest-lightbox-caption {
+  margin: 12px 0 0;
+  text-align: center;
+  color: var(--secondary-text);
+  font-size: .875rem;
+}
+
+.harvest-lightbox-caption:empty {
+  display: none;
+}
+
+/* Homepage language control and collaboration marks */
+.home-header-right {
+  display: flex;
+  align-items: center;
+  gap: clamp(24px, 3vw, 48px);
+}
+
+.home-language-switch {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+  color: var(--secondary-text);
+  font-size: .66rem;
+  font-weight: 600;
+  letter-spacing: .11em;
+}
+
+.home-language-switch button {
+  padding: 8px 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.home-language-switch button[aria-pressed="true"],
+.home-language-switch button:hover {
+  color: var(--text);
+}
+
+/* Collaboration names sit between the left labels and right project details. */
+.collaborations > .section-heading {
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  grid-template-areas: "labels title meta";
+  align-items: stretch;
+  gap: 20px;
+}
+
+.collaborations > .section-heading > .collaboration-heading-labels {
+  grid-area: labels;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.collaboration-heading-labels > .eyebrow {
+  margin: 0;
+}
+
+.collaborations > .section-heading > .collaboration-heading-meta {
+  grid-area: meta;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+
+.collaborations .collaboration-corner-logo {
+  width: clamp(64px, 7vw, 100px);
+  max-height: 38px;
+  object-fit: contain;
+}
+
+.collaborations > .section-heading > .section-heading-main {
+  grid-area: title;
+  align-items: flex-start;
+  justify-content: center;
+  text-align: center;
+}
+
+.collaborations .collaboration-type {
+  margin: 0;
+}
+
+@media (max-width: 600px) {
+  .collaborations > .section-heading {
+    gap: 10px;
+  }
+
+  .collaborations > .section-heading h2 {
+    font-size: clamp(2rem, 7vw, 3rem);
+  }
+
+  .collaborations .collaboration-corner-logo {
+    width: 48px;
+  }
+}
+
+.home-page .somoim-project .harvest-preview img {
+  width: auto;
+  max-width: 100%;
+  max-height: min(75vh, 720px);
+  margin-left: auto;
+  object-fit: contain;
+}
+
+@media (max-width: 760px) {
+  .home-page .somoim-project .harvest-preview img {
+    width: 100%;
+    max-height: none;
+    margin: 0;
+  }
+}
+
+@media (max-width: 760px) {
+  .home-header-right { gap: 18px; }
+  .home-language-switch { font-size: .56rem; }
+  .home-page .somoim-project .harvest-preview img { margin: 0 auto; }
+}
+
+/* Use the same character spacing as the Levina's Playground title. */
+.home-page h2,
+.home-page h3 {
+  letter-spacing: -0.04em;
+}
+
+/* Personal project pages use the same page rhythm as Levina's Harvest. */
+.project-page:not(.harvest-page) .project-home-link {
+  color: var(--secondary-text);
+  font-size: .66rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .11em;
+}
+
+.project-page:not(.harvest-page) .case-study-hero {
+  min-height: 0;
+  padding-top: calc(var(--header-height) + clamp(28px, 5vw, 72px));
+  padding-bottom: 72px;
+}
+
+.project-page:not(.harvest-page) .case-study-hero h1 {
+  max-width: 1150px;
+  margin: 0 auto;
+  font-size: clamp(5rem, 8.4vw, 9rem);
+  line-height: .9;
+  letter-spacing: -.04em;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.project-page:not(.harvest-page) .case-study-hero h1.chance-project-title {
+  font-size: clamp(2rem, 7.8vw, 9rem);
+  overflow-wrap: normal;
+}
+
+.chance-project-title span {
+  display: block;
+  white-space: nowrap;
+}
+
+.project-page:not(.harvest-page) .case-study-label {
+  margin: clamp(48px, 6vw, 80px) 0 0;
+}
+
+.project-page:not(.harvest-page) .case-study-summary {
+  display: block;
+  max-width: 980px;
+  margin-top: clamp(22px, 3vw, 40px);
+}
+
+.project-page:not(.harvest-page) .case-study-summary > p {
+  max-width: none;
+  font-size: clamp(1rem, 1.3vw, 1.15rem);
+  line-height: 1.45;
+  letter-spacing: 0;
+}
+
+.project-page:not(.harvest-page) .case-study-text-columns p,
+.project-page:not(.harvest-page) .case-study-copy-small p,
+.project-page:not(.harvest-page) .coming-soon-copy p {
+  color: var(--text);
+  font-size: clamp(1rem, 1.3vw, 1.15rem);
+  font-weight: 400;
+  line-height: 1.45;
+  letter-spacing: 0;
+}
+
+.project-page:not(.harvest-page) .case-study-video,
+.project-page:not(.harvest-page) .case-study-section,
+.project-page:not(.harvest-page) .case-study-media-section,
+.project-page:not(.harvest-page) .coming-soon-section {
+  padding: 72px var(--page-padding);
+}
+
+.project-page:not(.harvest-page) .section-label {
+  margin-bottom: 32px;
+}
+
+.project-page:not(.harvest-page) .case-study-copy,
+.project-page:not(.harvest-page) .coming-soon-section {
+  display: block;
+}
+
+.project-page:not(.harvest-page) .case-study-copy,
+.project-page:not(.harvest-page) .coming-soon-copy {
+  max-width: 980px;
+}
+
+.project-page:not(.harvest-page) .case-study-copy h2,
+.project-page:not(.harvest-page) .coming-soon-copy h2,
+.project-page:not(.harvest-page) .graduation-gallery h2 {
+  font-family: inherit;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -.04em;
+}
+
+.project-page:not(.harvest-page) .case-study-copy h2 {
+  margin-bottom: 24px;
+}
+
+.project-page:not(.harvest-page) .case-study-text-columns,
+.project-page:not(.harvest-page) .case-study-copy-small,
+.project-page:not(.harvest-page) .case-study-gallery {
+  grid-template-columns: 1fr;
+}
+
+.project-page:not(.harvest-page) .case-study-text-columns,
+.project-page:not(.harvest-page) .case-study-copy-small {
+  gap: 0;
+}
+
+.project-page:not(.harvest-page) .case-study-text-columns p + p,
+.project-page:not(.harvest-page) .case-study-copy-small p + p {
+  margin-top: .8em;
+}
+
+.project-page:not(.harvest-page) .case-study-gallery-storyboard {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(8px, 1.2vw, 18px);
+}
+
+.project-page.chance-project-page .case-study-gallery-storyboard {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.case-study-gallery-storyboard .gallery-item img,
+.case-study-gallery-fullWidth .gallery-item img {
+  display: block;
+}
+
+.project-page:not(.harvest-page) .case-study-gallery-fullWidth {
+  gap: clamp(12px, 2vw, 28px);
+}
+
+.project-page:not(.harvest-page) .case-study-copy-small {
+  max-width: 980px;
+  margin: 32px 0 0;
+}
+
+.project-page:not(.harvest-page) .graduation-gallery {
+  margin: 0;
+  padding: 72px var(--page-padding);
+  border-bottom: 1px solid var(--border);
+}
+
+.project-page:not(.harvest-page) .graduation-stills {
+  grid-template-columns: 1fr;
+}
+
+.project-pagination {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 48px var(--page-padding);
+}
+
+.project-pagination .topbar-project-link {
+  max-width: calc(50% - 12px);
+}
+
+.project-pagination .topbar-link-text {
+  display: flex;
+}
+
+.project-page:not(.harvest-page) .project-home-link:hover {
+  color: var(--text);
+}
+
+@media (max-width: 1100px) {
+  .project-page:not(.harvest-page) .case-study-gallery-storyboard {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .project-page.chance-project-page .case-study-gallery-storyboard {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .project-page:not(.harvest-page) .case-study-gallery-storyboard {
+    grid-template-columns: 1fr;
+  }
+
+  .project-page.chance-project-page .case-study-gallery-storyboard {
+    grid-template-columns: 1fr;
+  }
+
+  .project-page:not(.harvest-page) .case-study-hero h1 {
+    font-size: clamp(3.6rem, 17vw, 5.2rem);
+  }
+
+  .project-page:not(.harvest-page) .case-study-hero h1.chance-project-title {
+    font-size: clamp(2rem, 7.8vw, 5.2rem);
+  }
+
+  .project-page:not(.harvest-page) .site-navigation a:nth-child(1),
+  .project-page:not(.harvest-page) .site-navigation a:nth-child(3) {
+    display: none;
+  }
+}
