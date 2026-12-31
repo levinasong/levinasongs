@@ -1798,6 +1798,33 @@ button:focus-visible {
   margin: 0 0 24px;
 }
 
+.somoim-project .project-title-link {
+  align-items: baseline;
+  gap: .12em;
+  border-bottom: 1px solid transparent;
+  padding-bottom: .04em;
+}
+
+.somoim-project .project-title-link::after {
+  content: "↗";
+  font-size: .24em;
+  line-height: 1;
+  opacity: .7;
+  transition: transform 180ms ease, opacity 180ms ease;
+}
+
+.somoim-project .project-title-link:hover,
+.somoim-project .project-title-link:focus-visible {
+  border-bottom-color: currentColor;
+  text-decoration: none;
+}
+
+.somoim-project .project-title-link:hover::after,
+.somoim-project .project-title-link:focus-visible::after {
+  transform: translate(1px, -1px);
+  opacity: 1;
+}
+
 .somoim-project p, .fruits-notes p {
   font-size: 1rem;
   line-height: 1.65;
