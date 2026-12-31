@@ -1032,7 +1032,7 @@ const projects = [
       "05",
 
     title:
-      "Abstract",
+      "Confusion and Silence When One Cannot Understand Oneself",
 
     category:
       "Experimental Motion",
@@ -1059,21 +1059,15 @@ const projects = [
     ],
 
     sections: [
-
       {
-        type:
-          "comingSoon",
-
-        label:
-          "Process",
-
-        title:
-          "Behind-the-scenes material coming soon.",
-
-        paragraph:
-          "Add your visual experiments, shape studies, color explorations, motion tests, and final still images here when they are ready."
+        type: "gallery",
+        label: "01 — Original Storyboard",
+        layout: "fullWidth",
+        note: "N.B. Some parts of this original storyboard changed in the final animation.",
+        images: [
+          { src: "assets/images/abstract-original-storyboard.png", alt: "Original storyboard for Confusion and Silence When One Cannot Understand Oneself" }
+        ]
       }
-
     ]
   },
 
@@ -1175,7 +1169,25 @@ const projects = [
       "Personal work"
     ]
   ],
-  "sections": []
+  "sections": [
+    {
+      type: "gallery",
+      label: "01 — Storyboard",
+      layout: "storyboardSheet",
+      images: [
+        { src: "assets/images/indomie-storyboard.jpg", alt: "Indomie animation storyboard with ten timed scenes" }
+      ]
+    },
+    {
+      type: "gallery",
+      label: "02 — Key Visuals",
+      layout: "fullWidth",
+      images: [
+        { src: "assets/images/indomie-key-visual-01.jpg", alt: "Indomie key visual with ingredient cards lined up above noodles" },
+        { src: "assets/images/indomie-key-visual-02.jpg", alt: "Indomie key visual with ingredient cards floating above a plate of noodles" }
+      ]
+    }
+  ]
 }
 ];
 
@@ -1378,6 +1390,8 @@ function renderGallerySection(
       <div class="case-study-gallery${layoutClass}">
         ${images}
       </div>
+
+      ${section.note ? `<p class="case-study-gallery-note">${section.note}</p>` : ""}
 
     </section>
   `;

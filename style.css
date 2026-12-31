@@ -2629,6 +2629,17 @@ button:focus-visible {
   gap: clamp(12px, 2vw, 28px);
 }
 
+.project-page:not(.harvest-page) .case-study-gallery-storyboardSheet {
+  max-width: 760px;
+  margin-inline: auto;
+}
+
+.project-page:not(.harvest-page) .case-study-gallery-note {
+  margin: 18px 0 0;
+  font-size: clamp(14px, 1.3vw, 17px);
+  line-height: 1.5;
+}
+
 .project-page:not(.harvest-page) .case-study-copy-small {
   max-width: 980px;
   margin: 32px 0 0;

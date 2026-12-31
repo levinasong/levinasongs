@@ -81,9 +81,8 @@ const projectKoreanCopy = {
     summary: '추상적인 형태와 구성, 반복, 시각적 리듬을 탐구한 실험적 모션 작품입니다.',
     sections: [
       {
-        label: '작업 과정',
-        title: '제작 과정 자료는 곧 추가할 예정입니다.',
-        paragraphs: ['비주얼 실험, 형태와 색 연구, 모션 테스트, 최종 스틸 이미지를 준비되는 대로 이곳에 추가할 예정입니다.']
+        label: '01 — 초기 스토리보드',
+        note: 'N.B. 최종 애니메이션에서는 초기 스토리보드의 일부 내용이 변경되었습니다.'
       }
     ]
   },
@@ -99,7 +98,10 @@ const projectKoreanCopy = {
   indomie: {
     category: '광고',
     summary: '인도미를 위한 광고 프로젝트입니다.',
-    sections: []
+    sections: [
+      { label: '01 — 스토리보드' },
+      { label: '02 — 키 비주얼' }
+    ]
   }
 };
 
@@ -135,6 +137,7 @@ function setProjectLanguage(language) {
     setProjectText(section.querySelector('.section-label p'), copy.label, language);
     setProjectText(section.querySelector('.case-study-copy h2, .coming-soon-copy h2'), copy.title, language);
     setProjectText(section.querySelector('figcaption'), copy.caption, language);
+    setProjectText(section.querySelector('.case-study-gallery-note'), copy.note, language);
     section.querySelectorAll('.case-study-text-columns p, .case-study-copy-small p, .coming-soon-copy p')
       .forEach((paragraph, paragraphIndex) => {
         setProjectText(paragraph, copy.paragraphs?.[paragraphIndex], language);
