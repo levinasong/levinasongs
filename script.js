@@ -1041,27 +1041,29 @@ const projects = [
       "assets/videos/abstract.mp4",
 
     summary:
-      "An experimental motion piece exploring abstract form, composition, repetition, and visual rhythm.",
+      "A motion piece about the confusion and silence of not understanding oneself, expressed through reflections, distortion, and fragments.",
 
     details: [
       [
         "Project",
         "Personal motion project"
       ],
-      [
-        "Focus",
-        "Abstract form, composition, and rhythm"
-      ],
-      [
-        "Status",
-        "Process documentation in progress"
-      ]
+      ["Focus", "Identity, reflection, and fragmentation"]
     ],
 
     sections: [
       {
+        type: "text",
+        label: "01 — Concept",
+        title: "Looking inward through a distorted reflection.",
+        paragraphs: [
+          "The project began with the phrase ‘the confusion and silence of not understanding oneself.’ A mirror, a solitary sphere, and a gaze turned toward the self became the starting images for that feeling.",
+          "The plan explored warped reflections, broken glass, delayed shadows, blurred silhouettes, and overlapping images. These visual ideas move from uncertainty and fragmentation toward a quieter, empty space."
+        ]
+      },
+      {
         type: "gallery",
-        label: "01 — Original Storyboard",
+        label: "02 — Original Storyboard",
         layout: "fullWidth",
         note: "N.B. Some parts of this original storyboard changed in the final animation.",
         images: [
@@ -1162,17 +1164,26 @@ const projects = [
   "title": "Indomie: Your Taste, Your Way",
   "category": "Advertisement",
   "video": "assets/videos/indomie.mp4",
-  "summary": "An advertisement project for Indomie.",
+  "summary": "A brand motion concept that presents Indomie as an affordable, familiar meal that anyone can make their own.",
   "details": [
     [
       "Project",
-      "Personal work"
+      "Brand motion concept"
     ]
   ],
   "sections": [
     {
+      type: "text",
+      label: "01 — Concept",
+      title: "One meal, many ways to enjoy it.",
+      paragraphs: [
+        "I chose Indomie because it is a brand I know and love. The plan highlights its accessibility, nostalgic appeal, and the small joy of making an everyday meal feel special.",
+        "The motion concept begins with the brand’s colored stripes turning into noodles. A coin leads into a vending machine and a topping selection screen; ingredients then build a plate before a grid reveals how differently people enjoy their noodles."
+      ]
+    },
+    {
       type: "gallery",
-      label: "01 — Storyboard",
+      label: "02 — Storyboard",
       layout: "storyboardSheet",
       images: [
         { src: "assets/images/indomie-storyboard.jpg", alt: "Indomie animation storyboard with ten timed scenes" }
@@ -1180,7 +1191,7 @@ const projects = [
     },
     {
       type: "gallery",
-      label: "02 — Key Visuals",
+      label: "03 — Key Visuals",
       layout: "fullWidth",
       images: [
         { src: "assets/images/indomie-key-visual-01.jpg", alt: "Indomie key visual with ingredient cards lined up above noodles" },
@@ -1363,6 +1374,14 @@ function renderGallerySection(
               ? " gallery-item-wide"
               : "";
 
+          const pinballTranslation = image.src === "assets/images/pinball-planning.png"
+            ? `<div class="pinball-planning-translation" aria-label="English translation of handwritten planning notes">
+                <span class="pinball-note pinball-note-loop">Can loop after<br>dropping down</span>
+                <span class="pinball-note pinball-note-cherry">Eat the cherry</span>
+                <span class="pinball-note pinball-note-ghosts">Move back and forth<br>like a pinball machine</span>
+              </div>`
+            : "";
+
 
           return `
             <figure class="gallery-item${wideClass}">
@@ -1372,6 +1391,8 @@ function renderGallerySection(
                 alt="${image.alt}"
                 loading="lazy"
               >
+
+              ${pinballTranslation}
 
             </figure>
           `;

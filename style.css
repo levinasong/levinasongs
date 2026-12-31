@@ -2640,6 +2640,33 @@ button:focus-visible {
   line-height: 1.5;
 }
 
+.gallery-item:has(.pinball-planning-translation) {
+  position: relative;
+}
+
+.pinball-planning-translation {
+  display: none;
+}
+
+html[lang="en"] .pinball-planning-translation {
+  display: block;
+}
+
+.pinball-note {
+  position: absolute;
+  display: block;
+  padding: .25em .4em;
+  background: #000;
+  color: #56b9ff;
+  font-size: clamp(8px, 1.05vw, 18px);
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.pinball-note-loop { left: 3.5%; top: 78%; }
+.pinball-note-cherry { left: 44.5%; top: 50%; }
+.pinball-note-ghosts { left: 68.5%; top: 36.5%; }
+
 .project-page:not(.harvest-page) .case-study-copy-small {
   max-width: 980px;
   margin: 32px 0 0;
